@@ -1,11 +1,13 @@
-import * as path from "node:path";
+import path from "node:path";
 import * as process from "node:process";
+
 import * as core from "@actions/core";
 import { validateSubscription } from "../../common/src/validation.js";
+
 import { lintOdoc } from "./odoc.js";
 import { installOdoc, installOpamPackages } from "./opam.js";
 
-async function run() {
+const run = async () => {
   try {
     await validateSubscription();
     const workingDirectory = core.getInput("working-directory");
@@ -21,6 +23,6 @@ async function run() {
     }
     process.exit(1);
   }
-}
+};
 
 void run();

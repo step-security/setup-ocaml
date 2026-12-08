@@ -46,18 +46,11 @@
   },
   "workspaces": {
     ".": {
-      "project": [],
-      "vite": false,
-      "vite-plus": false
-    },
-    "packages/*": {
-      "vite": false,
-      "vite-plus": false
+      "project": []
     },
     "packages/setup-ocaml": {
       "entry": ["src/index.ts!", "src/post.ts!"],
-      "vite": false,
-      "vite-plus": false
+      "project": ["src/**/*.ts!", "test/**/*.ts"]
     }
   }
 }
