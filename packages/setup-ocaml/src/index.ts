@@ -2,9 +2,9 @@ import * as process from "node:process";
 
 import * as core from "@actions/core";
 
+import { validateSubscription } from "../../common/src/validation.js";
 import { readInputs } from "./inputs.js";
 import { installer } from "./installer.js";
-import { validateSubscription } from "../../common/src/validation.js";
 
 const run = async () => {
   try {

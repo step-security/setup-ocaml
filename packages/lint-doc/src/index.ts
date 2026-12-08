@@ -2,8 +2,8 @@ import path from "node:path";
 import * as process from "node:process";
 
 import * as core from "@actions/core";
-import { validateSubscription } from "../../common/src/validation.js";
 
+import { validateSubscription } from "../../common/src/validation.js";
 import { lintOdoc } from "./odoc.js";
 import { installOdoc, installOpamPackages } from "./opam.js";
 
