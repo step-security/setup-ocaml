@@ -1,38 +1,38 @@
 import { createRequire } from "node:module";
-import * as process$2 from "node:process";
-import process$1 from "node:process";
-import * as os$3 from "os";
-import os, { EOL } from "os";
-import * as crypto$2 from "crypto";
-import * as fs$1 from "fs";
+import * as process$1 from "node:process";
+import process$2 from "node:process";
+import * as os$1 from "os";
+import os$2, { EOL as EOL$1 } from "os";
+import * as crypto$1 from "crypto";
+import * as fs from "fs";
 import { constants, existsSync, promises, readFileSync, writeFileSync } from "fs";
-import * as path$2 from "path";
-import * as http$2 from "http";
-import * as https$2 from "https";
+import * as path$1 from "path";
+import * as http from "http";
+import * as https from "https";
 import * as events from "events";
 import { EventEmitter } from "events";
 import assert, { ok } from "assert";
-import * as util$2 from "util";
-import http$1 from "node:http";
+import * as util from "util";
+import http$2 from "node:http";
 import { Readable, Transform } from "node:stream";
-import buffer from "node:buffer";
-import util$1, { inspect } from "node:util";
+import buffer$1 from "node:buffer";
+import util$2, { inspect } from "node:util";
 import zlib from "node:zlib";
-import * as crypto$1 from "node:crypto";
+import * as crypto from "node:crypto";
 import { createHmac } from "node:crypto";
 import { StringDecoder } from "string_decoder";
 import * as child from "child_process";
 import { setTimeout as setTimeout$1 } from "timers";
-import fs from "node:fs";
-import * as stream$1 from "stream";
+import fs$1 from "node:fs";
+import * as stream from "stream";
 import { Readable as Readable$1 } from "stream";
 import { URL as URL$1 } from "url";
-import * as buffer$1 from "buffer";
+import * as buffer from "buffer";
 import { Buffer as Buffer$1 } from "buffer";
-import * as os$2 from "node:os";
-import os$1, { EOL as EOL$1 } from "node:os";
-import path from "node:path";
-import https$1 from "node:https";
+import * as os from "node:os";
+import os$3, { EOL as EOL$2 } from "node:os";
+import path$2 from "node:path";
+import https$2 from "node:https";
 
 // \0rolldown/runtime.js
 var __create = Object.create;
@@ -42,27 +42,27 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) {
 		__defProp(target, name, {
 			get: all[name],
 			enumerable: true
 		});
 	}
-	if (!no_symbols) {
+	if (!(flags & 1)) {
 		__defProp(target, Symbol.toStringTag, { value: "Module" });
 	}
-	return target;
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -139,7 +139,7 @@ function toCommandProperties(annotationProperties) {
 */
 function issueCommand(command, properties, message) {
 	const cmd = new Command(command, properties, message);
-	process.stdout.write(cmd.toString() + os$3.EOL);
+	process.stdout.write(cmd.toString() + os$1.EOL);
 }
 function issue$1(name, message = "") {
 	issueCommand(name, {}, message);
@@ -181,15 +181,15 @@ function escapeProperty(s) {
 function issueFileCommand(command, message) {
 	const filePath = process.env[`GITHUB_${command}`];
 	if (!filePath) throw new Error(`Unable to find environment variable for file command ${command}`);
-	if (!fs$1.existsSync(filePath)) throw new Error(`Missing file at path: ${filePath}`);
-	fs$1.appendFileSync(filePath, `${toCommandValue(message)}${os$3.EOL}`, { encoding: "utf8" });
+	if (!fs.existsSync(filePath)) throw new Error(`Missing file at path: ${filePath}`);
+	fs.appendFileSync(filePath, `${toCommandValue(message)}${os$1.EOL}`, { encoding: "utf8" });
 }
 function prepareKeyValueMessage(key, value) {
-	const delimiter = `ghadelimiter_${crypto$2.randomUUID()}`;
+	const delimiter = `ghadelimiter_${crypto$1.randomUUID()}`;
 	const convertedValue = toCommandValue(value);
 	if (key.includes(delimiter)) throw new Error(`Unexpected input: name should not contain the delimiter "${delimiter}"`);
 	if (convertedValue.includes(delimiter)) throw new Error(`Unexpected input: value should not contain the delimiter "${delimiter}"`);
-	return `${key}<<${delimiter}${os$3.EOL}${convertedValue}${os$3.EOL}${delimiter}`;
+	return `${key}<<${delimiter}${os$1.EOL}${convertedValue}${os$1.EOL}${delimiter}`;
 }
 
 // node_modules/@actions/http-client/lib/proxy.js
@@ -209,8 +209,7 @@ function getProxyUrl(reqUrl) {
 }
 function checkBypass(reqUrl) {
 	if (!reqUrl.hostname) return false;
-	const reqHost = reqUrl.hostname;
-	if (isLoopbackAddress(reqHost)) return true;
+	if (isLoopbackAddress(reqUrl.hostname)) return true;
 	const noProxy = process.env["no_proxy"] || process.env["NO_PROXY"] || "";
 	if (!noProxy) return false;
 	let reqPort;
@@ -2005,7 +2004,7 @@ var require_dispatcher_base = /* @__PURE__ */ __commonJSMin(((exports, module) =
 		get webSocketOptions() {
 			return {
 				maxFragments: this[kWebSocketOptions].maxFragments ?? 131072,
-				maxPayloadSize: this[kWebSocketOptions].maxPayloadSize ?? 134217728
+				maxPayloadSize: this[kWebSocketOptions].maxPayloadSize ?? 0x8000000
 			};
 		}
 		get eventSourceOptions() {
@@ -5539,8 +5538,20 @@ var require_client_h1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		finish() {
 			assert(currentParser === null);
 			assert(this.ptr != null);
-			assert(!this.paused);
 			const { llhttp } = this;
+			if (this.paused) {
+				let data;
+				do {
+					llhttp.llhttp_resume(this.ptr);
+					this.paused = false;
+					data = this.socket.read() || EMPTY_BUF;
+					this.execute(data);
+				} while (this.paused && data.length > 0);
+				if (this.paused) {
+					llhttp.llhttp_resume(this.ptr);
+					this.paused = false;
+				}
+			}
 			let ret;
 			try {
 				currentParser = this;
@@ -6325,7 +6336,7 @@ var require_client_h2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		});
 		return {
 			version: "h2",
-			defaultPipelining: Infinity,
+			defaultPipelining: 1e400,
 			write(...args) {
 				return writeH2(client, ...args);
 			},
@@ -6746,8 +6757,10 @@ var require_redirect_handler = /* @__PURE__ */ __commonJSMin(((exports, module) 
 			if (!this.location) return this.handler.onHeaders(statusCode, headers, resume, statusText);
 			const { origin, pathname, search } = util.parseURL(new URL(this.location, this.opts.origin && new URL(this.opts.path, this.opts.origin)));
 			const path = search ? `${pathname}${search}` : pathname;
-			this.opts.headers = cleanRequestHeaders(this.opts.headers, statusCode === 303, this.opts.origin !== origin);
+			const crossOrigin = !this.opts.origin || new URL(this.opts.origin).origin !== origin;
+			this.opts.headers = cleanRequestHeaders(this.opts.headers, statusCode === 303, crossOrigin);
 			this.opts.path = path;
+			if (crossOrigin && this.opts.servername != null) this.opts.servername = null;
 			this.opts.origin = origin;
 			this.opts.maxRedirections = 0;
 			this.opts.query = null;
@@ -7702,7 +7715,7 @@ var require_proxy_agent = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			this[kInterceptors] = opts.interceptors?.ProxyAgent && Array.isArray(opts.interceptors.ProxyAgent) ? opts.interceptors.ProxyAgent : [];
 			this[kRequestTls] = opts.requestTls;
 			this[kProxyTls] = opts.proxyTls;
-			this[kProxyHeaders] = opts.headers || {};
+			this[kProxyHeaders] = { ...opts.headers };
 			this[kTunnelProxy] = proxyTunnel;
 			if (opts.auth && opts.token) throw new InvalidArgumentError("opts.auth cannot be used in combination with opts.token");
 			else if (opts.auth) this[kProxyHeaders]["proxy-authorization"] = `Basic ${opts.auth}`;
@@ -7842,16 +7855,33 @@ var require_env_http_proxy_agent = /* @__PURE__ */ __commonJSMin(((exports, modu
 				process.emitWarning("EnvHttpProxyAgent is experimental, expect them to change at any time.", { code: "UNDICI-EHPA" });
 			}
 			const { httpProxy, httpsProxy, noProxy, ...agentOpts } = opts;
-			this[kNoProxyAgent] = new Agent(agentOpts);
+			const { connect, tls, requestTls } = agentOpts;
+			const connectOpts = typeof connect === "function" ? void 0 : connect;
+			const tlsOpts = typeof tls === "object" ? tls : void 0;
+			this[kNoProxyAgent] = new Agent(requestTls && typeof connect !== "function" ? {
+				...agentOpts,
+				connect: {
+					...requestTls,
+					...connect
+				}
+			} : agentOpts);
+			const proxyOpts = connectOpts || tlsOpts ? {
+				...agentOpts,
+				requestTls: {
+					...tlsOpts,
+					...requestTls,
+					...connectOpts
+				}
+			} : agentOpts;
 			const HTTP_PROXY = httpProxy ?? process.env.http_proxy ?? process.env.HTTP_PROXY;
 			if (HTTP_PROXY) this[kHttpProxyAgent] = new ProxyAgent({
-				...agentOpts,
+				...proxyOpts,
 				uri: HTTP_PROXY
 			});
 			else this[kHttpProxyAgent] = this[kNoProxyAgent];
 			const HTTPS_PROXY = httpsProxy ?? process.env.https_proxy ?? process.env.HTTPS_PROXY;
 			if (HTTPS_PROXY) this[kHttpsProxyAgent] = new ProxyAgent({
-				...agentOpts,
+				...proxyOpts,
 				uri: HTTPS_PROXY
 			});
 			else this[kHttpsProxyAgent] = this[kHttpProxyAgent];
@@ -8730,6 +8760,7 @@ var require_api_stream = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			this.body = body;
 			this.onInfo = onInfo || null;
 			this.throwOnError = throwOnError || false;
+			this.responseStarted = false;
 			if (util.isStream(body)) body.on("error", (err) => {
 				this.onError(err);
 			});
@@ -8782,12 +8813,13 @@ var require_api_stream = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					this.res = null;
 					if (err || !res.readable) util.destroy(res, err);
 					this.callback = null;
-					this.runInAsyncScope(callback, null, err || null, {
+					if (callback) this.runInAsyncScope(callback, null, err || null, {
 						opaque,
 						trailers
 					});
 					if (err) abort();
 				});
+				this.responseStarted = true;
 			}
 			res.on("drain", resume);
 			this.res = res;
@@ -8811,7 +8843,7 @@ var require_api_stream = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			if (res) {
 				this.res = null;
 				util.destroy(res, err);
-			} else if (callback) {
+			} else if (callback && !this.responseStarted) {
 				this.callback = null;
 				queueMicrotask(() => {
 					this.runInAsyncScope(callback, null, err, { opaque });
@@ -9752,7 +9784,7 @@ var require_pending_interceptors_formatter = /* @__PURE__ */ __commonJSMin(((exp
 				"Status code": statusCode,
 				Persistent: persist ? PERSISTENT : NOT_PERSISTENT,
 				Invocations: timesInvoked,
-				Remaining: persist ? Infinity : times - timesInvoked
+				Remaining: persist ? 1e400 : times - timesInvoked
 			}));
 			this.logger.table(withPrettyHeaders);
 			return this.transform.read().toString();
@@ -9869,18 +9901,27 @@ var require_global = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const globalDispatcher = Symbol.for("undici.globalDispatcher.1");
 	const { InvalidArgumentError } = require_errors();
 	const Agent = require_agent();
+	let fallbackDispatcher;
 	if (getGlobalDispatcher() === void 0) setGlobalDispatcher(new Agent());
 	function setGlobalDispatcher(agent) {
 		if (!agent || typeof agent.dispatch !== "function") throw new InvalidArgumentError("Argument agent must implement Agent");
-		Object.defineProperty(globalThis, globalDispatcher, {
-			value: agent,
-			writable: true,
-			enumerable: false,
-			configurable: false
-		});
+		try {
+			Object.defineProperty(globalThis, globalDispatcher, {
+				value: agent,
+				writable: true,
+				enumerable: false,
+				configurable: false
+			});
+		} catch (err) {
+			if (err instanceof TypeError) {
+				fallbackDispatcher = agent;
+				return;
+			}
+			throw err;
+		}
 	}
 	function getGlobalDispatcher() {
-		return globalThis[globalDispatcher];
+		return globalThis[globalDispatcher] ?? fallbackDispatcher;
 	}
 	module.exports = {
 		setGlobalDispatcher,
@@ -10209,7 +10250,7 @@ var require_dns = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			pick: interceptorOpts?.pick ?? null,
 			dualStack,
 			affinity,
-			maxItems: interceptorOpts?.maxItems ?? Infinity
+			maxItems: interceptorOpts?.maxItems ?? 1e400
 		};
 		const instance = new DNSInstance(opts);
 		return (dispatch) => {
@@ -13304,7 +13345,7 @@ var require_cache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 			return true;
 		}
-		#internalMatchAll(request, options, maxResponses = Infinity) {
+		#internalMatchAll(request, options, maxResponses = 1e400) {
 			let r = null;
 			if (request !== void 0) {
 				if (request instanceof Request) {
@@ -14298,7 +14339,7 @@ var require_symbols = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var require_util$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { kReadyState, kController, kResponse, kBinaryType, kWebSocketURL } = require_symbols();
 	const { states, opcodes } = require_constants$1();
-	const { ErrorEvent, createFastMessageEvent } = require_events();
+	const { ErrorEvent, CloseEvent, createFastMessageEvent } = require_events();
 	const { isUtf8 } = __require("node:buffer");
 	const { collectASequenceOfCodePointsFast, removeHTTPWhitespace } = require_data_url();
 	/**
@@ -14398,9 +14439,15 @@ var require_util$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		const { [kController]: controller, [kResponse]: response } = ws;
 		controller.abort();
 		if (response?.socket && !response.socket.destroyed) response.socket.destroy();
+		const wasConnecting = isConnecting(ws);
+		if (wasConnecting) ws[kReadyState] = states.CLOSED;
 		if (reason) fireEvent("error", ws, (type, init) => new ErrorEvent(type, init), {
 			error: new Error(reason),
 			message: reason
+		});
+		if (wasConnecting) fireEvent("close", ws, (type, init) => new CloseEvent(type, init), {
+			wasClean: false,
+			code: 1006
 		});
 	}
 	/**
@@ -14554,7 +14601,7 @@ var require_frame = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var require_connection = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { uid, states, sentCloseFrameState, emptyBuffer, opcodes } = require_constants$1();
 	const { kReadyState, kSentClose, kByteParser, kReceivedClose, kResponse } = require_symbols();
-	const { fireEvent, failWebsocketConnection, isClosing, isClosed, isEstablished, parseExtensions } = require_util$2();
+	const { fireEvent, failWebsocketConnection, isConnecting, isClosing, isClosed, isEstablished, parseExtensions } = require_util$2();
 	const { channels } = require_diagnostics();
 	const { CloseEvent } = require_events();
 	const { makeRequest } = require_request();
@@ -14600,7 +14647,7 @@ var require_connection = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			dispatcher: options.dispatcher,
 			processResponse(response) {
 				if (response.type === "error" || response.status !== 101) {
-					failWebsocketConnection(ws, "Received network error or non-101 status code.");
+					if (isConnecting(ws)) failWebsocketConnection(ws, "Received network error or non-101 status code.");
 					return;
 				}
 				if (protocols.length !== 0 && !response.headersList.get("Sec-WebSocket-Protocol")) {
@@ -16724,7 +16771,7 @@ var HttpClient = class {
 		const info = {};
 		info.parsedUrl = requestUrl;
 		const usingSsl = info.parsedUrl.protocol === "https:";
-		info.httpModule = usingSsl ? https$2 : http$2;
+		info.httpModule = usingSsl ? https : http;
 		const defaultPort = usingSsl ? 443 : 80;
 		info.options = {};
 		info.options.host = info.parsedUrl.hostname;
@@ -16794,7 +16841,7 @@ var HttpClient = class {
 		if (agent) return agent;
 		const usingSsl = parsedUrl.protocol === "https:";
 		let maxSockets = 100;
-		if (this.requestOptions) maxSockets = this.requestOptions.maxSockets || http$2.globalAgent.maxSockets;
+		if (this.requestOptions) maxSockets = this.requestOptions.maxSockets || http.globalAgent.maxSockets;
 		if (proxyUrl && proxyUrl.hostname) {
 			const agentOptions = {
 				maxSockets,
@@ -16816,7 +16863,7 @@ var HttpClient = class {
 				keepAlive: this._keepAlive,
 				maxSockets
 			};
-			agent = usingSsl ? new https$2.Agent(options) : new http$2.Agent(options);
+			agent = usingSsl ? new https.Agent(options) : new http.Agent(options);
 			this._agent = agent;
 		}
 		if (usingSsl && this._ignoreSslError) agent.options = Object.assign(agent.options || {}, { rejectUnauthorized: false });
@@ -17102,7 +17149,7 @@ var Summary = class {
 	* @returns {Summary} summary instance
 	*/
 	addEOL() {
-		return this.addRaw(EOL);
+		return this.addRaw(EOL$1);
 	}
 	/**
 	* Adds an HTML codeblock to the summary buffer
@@ -17277,7 +17324,7 @@ var __awaiter$17 = void 0 && (void 0).__awaiter || function(thisArg, _arguments,
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
 };
-const { chmod, copyFile: copyFile$1, lstat, mkdir, open: open$1, readdir, rename, rm, rmdir, stat, symlink, unlink } = fs$1.promises;
+const { chmod, copyFile: copyFile$1, lstat, mkdir, open: open$1, readdir, rename, rm, rmdir, stat, symlink, unlink } = fs.promises;
 const IS_WINDOWS$7 = process.platform === "win32";
 /**
 * Custom implementation of readlink to ensure Windows junctions
@@ -17292,12 +17339,12 @@ const IS_WINDOWS$7 = process.platform === "win32";
 */
 function readlink(fsPath) {
 	return __awaiter$17(this, void 0, void 0, function* () {
-		const result = yield fs$1.promises.readlink(fsPath);
+		const result = yield fs.promises.readlink(fsPath);
 		if (IS_WINDOWS$7 && !result.endsWith("\\")) return `${result}\\`;
 		return result;
 	});
 }
-const READONLY = fs$1.constants.O_RDONLY;
+const READONLY = fs.constants.O_RDONLY;
 function exists(fsPath) {
 	return __awaiter$17(this, void 0, void 0, function* () {
 		try {
@@ -17335,7 +17382,7 @@ function tryGetExecutablePath(filePath, extensions) {
 		}
 		if (stats && stats.isFile()) {
 			if (IS_WINDOWS$7) {
-				const upperExt = path$2.extname(filePath).toUpperCase();
+				const upperExt = path$1.extname(filePath).toUpperCase();
 				if (extensions.some((validExt) => validExt.toUpperCase() === upperExt)) return filePath;
 			} else if (isUnixExecutable(stats)) return filePath;
 		}
@@ -17351,10 +17398,10 @@ function tryGetExecutablePath(filePath, extensions) {
 			if (stats && stats.isFile()) {
 				if (IS_WINDOWS$7) {
 					try {
-						const directory = path$2.dirname(filePath);
-						const upperName = path$2.basename(filePath).toUpperCase();
+						const directory = path$1.dirname(filePath);
+						const upperName = path$1.basename(filePath).toUpperCase();
 						for (const actualName of yield readdir(directory)) if (upperName === actualName.toUpperCase()) {
-							filePath = path$2.join(directory, actualName);
+							filePath = path$1.join(directory, actualName);
 							break;
 						}
 					} catch (err) {
@@ -17420,13 +17467,13 @@ function cp(source_1, dest_1) {
 		const { force, recursive, copySourceDirectory } = readCopyOptions(options);
 		const destStat = (yield exists(dest)) ? yield stat(dest) : null;
 		if (destStat && destStat.isFile() && !force) return;
-		const newDest = destStat && destStat.isDirectory() && copySourceDirectory ? path$2.join(dest, path$2.basename(source)) : dest;
+		const newDest = destStat && destStat.isDirectory() && copySourceDirectory ? path$1.join(dest, path$1.basename(source)) : dest;
 		if (!(yield exists(source))) throw new Error(`no such file or directory: ${source}`);
 		if ((yield stat(source)).isDirectory()) {
 			if (!recursive) throw new Error(`Failed to copy. ${source} is a directory, but tried to copy without recursive flag.`);
 			else yield cpDirRecursive(source, newDest, 0, force);
 		} else {
-			if (path$2.relative(source, newDest) === "") throw new Error(`'${newDest}' and '${source}' are the same file`);
+			if (path$1.relative(source, newDest) === "") throw new Error(`'${newDest}' and '${source}' are the same file`);
 			yield copyFile(source, newDest, force);
 		}
 	});
@@ -17500,21 +17547,21 @@ function findInPath(tool) {
 		if (!tool) throw new Error("parameter 'tool' is required");
 		const extensions = [];
 		if (IS_WINDOWS$7 && process.env["PATHEXT"]) {
-			for (const extension of process.env["PATHEXT"].split(path$2.delimiter)) if (extension) extensions.push(extension);
+			for (const extension of process.env["PATHEXT"].split(path$1.delimiter)) if (extension) extensions.push(extension);
 		}
 		if (isRooted(tool)) {
 			const filePath = yield tryGetExecutablePath(tool, extensions);
 			if (filePath) return [filePath];
 			return [];
 		}
-		if (tool.includes(path$2.sep)) return [];
+		if (tool.includes(path$1.sep)) return [];
 		const directories = [];
 		if (process.env.PATH) {
-			for (const p of process.env.PATH.split(path$2.delimiter)) if (p) directories.push(p);
+			for (const p of process.env.PATH.split(path$1.delimiter)) if (p) directories.push(p);
 		}
 		const matches = [];
 		for (const directory of directories) {
-			const filePath = yield tryGetExecutablePath(path$2.join(directory, tool), extensions);
+			const filePath = yield tryGetExecutablePath(path$1.join(directory, tool), extensions);
 			if (filePath) matches.push(filePath);
 		}
 		return matches;
@@ -17624,11 +17671,11 @@ var ToolRunner = class extends events.EventEmitter {
 	_processLineBuffer(data, strBuffer, onLine) {
 		try {
 			let s = strBuffer + data.toString();
-			let n = s.indexOf(os$3.EOL);
+			let n = s.indexOf(os$1.EOL);
 			while (n > -1) {
 				onLine(s.substring(0, n));
-				s = s.substring(n + os$3.EOL.length);
-				n = s.indexOf(os$3.EOL);
+				s = s.substring(n + os$1.EOL.length);
+				n = s.indexOf(os$1.EOL);
 			}
 			return s;
 		} catch (err) {
@@ -17761,14 +17808,14 @@ var ToolRunner = class extends events.EventEmitter {
 	*/
 	exec() {
 		return __awaiter$15(this, void 0, void 0, function* () {
-			if (!isRooted(this.toolPath) && (this.toolPath.includes("/") || IS_WINDOWS$6 && this.toolPath.includes("\\"))) this.toolPath = path$2.resolve(process.cwd(), this.options.cwd || process.cwd(), this.toolPath);
+			if (!isRooted(this.toolPath) && (this.toolPath.includes("/") || IS_WINDOWS$6 && this.toolPath.includes("\\"))) this.toolPath = path$1.resolve(process.cwd(), this.options.cwd || process.cwd(), this.toolPath);
 			this.toolPath = yield which(this.toolPath, true);
 			return new Promise((resolve, reject) => __awaiter$15(this, void 0, void 0, function* () {
 				this._debug(`exec tool: ${this.toolPath}`);
 				this._debug("arguments:");
 				for (const arg of this.args) this._debug(`   ${arg}`);
 				const optionsNonNull = this._cloneExecOptions(this.options);
-				if (!optionsNonNull.silent && optionsNonNull.outStream) optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + os$3.EOL);
+				if (!optionsNonNull.silent && optionsNonNull.outStream) optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + os$1.EOL);
 				const state = new ExecState(optionsNonNull, this.toolPath);
 				state.on("debug", (message) => {
 					this._debug(message);
@@ -18035,8 +18082,8 @@ var __awaiter$13 = void 0 && (void 0).__awaiter || function(thisArg, _arguments,
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
 };
-const platform = os.platform();
-const arch = os.arch();
+const platform = os$2.platform();
+const arch = os$2.arch();
 
 // node_modules/@actions/core/lib/core.js
 var __awaiter$12 = void 0 && (void 0).__awaiter || function(thisArg, _arguments, P, generator) {
@@ -18130,7 +18177,7 @@ function setSecret(secret) {
 function addPath(inputPath) {
 	if (process.env["GITHUB_PATH"] || "") issueFileCommand("PATH", inputPath);
 	else issueCommand("add-path", {}, inputPath);
-	process.env["PATH"] = `${inputPath}${path$2.delimiter}${process.env["PATH"]}`;
+	process.env["PATH"] = `${inputPath}${path$1.delimiter}${process.env["PATH"]}`;
 }
 /**
 * Gets the value of an input.
@@ -18215,7 +18262,7 @@ function notice(message, properties = {}) {
 * @param message info message
 */
 function info(message) {
-	process.stdout.write(message + os$3.EOL);
+	process.stdout.write(message + os$1.EOL);
 }
 /**
 * Begin an output group.
@@ -18377,8 +18424,8 @@ function stringifyPrimitive(value) {
 }
 const NUMBER_FORMAT_RANGES = /*@__PURE__*/ (() => ({
 	safeint: [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER],
-	int32: [-2147483648, 2147483647],
-	uint32: [0, 4294967295],
+	int32: [-0x80000000, 0x7fffffff],
+	uint32: [0, 0xffffffff],
 	float32: [-34028234663852886e22, 34028234663852886e22],
 	float64: [-Number.MAX_VALUE, Number.MAX_VALUE]
 }))();
@@ -19894,9 +19941,7 @@ function mergeValues(a, b) {
 		};
 		const newArray = [];
 		for (let index = 0; index < a.length; index++) {
-			const itemA = a[index];
-			const itemB = b[index];
-			const sharedValue = mergeValues(itemA, itemB);
+			const sharedValue = mergeValues(a[index], b[index]);
 			if (!sharedValue.valid) return {
 				valid: false,
 				mergeErrorPath: [index, ...sharedValue.mergeErrorPath]
@@ -22737,8 +22782,8 @@ const ARCHITECTURES = /* @__PURE__ */ new Map([
 	["x64", "x86_64"]
 ]);
 const ARCHITECTURE = (() => {
-	const architecture = ARCHITECTURES.get(process$2.arch);
-	if (architecture === void 0) throw new Error(`'${process$2.arch}' is not supported. Supported architectures: ${[...ARCHITECTURES.keys()].join(", ")}`);
+	const architecture = ARCHITECTURES.get(process$1.arch);
+	if (architecture === void 0) throw new Error(`'${process$1.arch}' is not supported. Supported architectures: ${[...ARCHITECTURES.keys()].join(", ")}`);
 	return architecture;
 })();
 const PLATFORMS = /* @__PURE__ */ new Map([
@@ -22747,31 +22792,31 @@ const PLATFORMS = /* @__PURE__ */ new Map([
 	["win32", "windows"]
 ]);
 const PLATFORM = (() => {
-	const platform = PLATFORMS.get(process$2.platform);
-	if (platform === void 0) throw new Error(`'${process$2.platform}' is not supported. Supported platforms: ${[...PLATFORMS.keys()].join(", ")}`);
+	const platform = PLATFORMS.get(process$1.platform);
+	if (platform === void 0) throw new Error(`'${process$1.platform}' is not supported. Supported platforms: ${[...PLATFORMS.keys()].join(", ")}`);
 	return platform;
 })();
 const RUNNER_ENVIRONMENT = (() => {
-	const { ImageOS } = process$2.env;
-	const runnerEnvironment = RunnerEnvironmentSchema.optional().parse(process$2.env.RUNNER_ENVIRONMENT);
+	const { ImageOS } = process$1.env;
+	const runnerEnvironment = RunnerEnvironmentSchema.optional().parse(process$1.env.RUNNER_ENVIRONMENT);
 	if (ImageOS !== void 0 && ImageOS !== "") return "github-hosted";
 	if (!runnerEnvironment) return "self-hosted";
 	return runnerEnvironment;
 })();
-const GITHUB_WORKSPACE = process$2.env.GITHUB_WORKSPACE ?? process$2.cwd();
-const MSYS2_ROOT = path.join("C:", "msys64");
+const GITHUB_WORKSPACE = process$1.env.GITHUB_WORKSPACE ?? process$1.cwd();
+const MSYS2_ROOT = path$2.join("C:", "msys64");
 const OPAM_ROOT = (() => {
-	if (PLATFORM === "windows") return path.join("C:", ".opam");
-	return path.join(os$2.homedir(), ".opam");
+	if (PLATFORM === "windows") return path$2.join("C:", ".opam");
+	return path$2.join(os.homedir(), ".opam");
 })();
-const CYGWIN_ROOT = path.join(OPAM_ROOT, ".cygwin", "root");
-const CYGWIN_ROOT_BIN = path.join(CYGWIN_ROOT, "bin");
-const CYGWIN_BASH_ENV = path.join(CYGWIN_ROOT, "bash_env");
+const CYGWIN_ROOT = path$2.join(OPAM_ROOT, ".cygwin", "root");
+const CYGWIN_ROOT_BIN = path$2.join(CYGWIN_ROOT, "bin");
+const CYGWIN_BASH_ENV = path$2.join(CYGWIN_ROOT, "bash_env");
 const DUNE_CACHE_ROOT = (() => {
-	const xdgCacheHome = process$2.env.XDG_CACHE_HOME;
-	if (xdgCacheHome !== void 0 && xdgCacheHome !== "") return path.join(xdgCacheHome, "dune");
-	if (PLATFORM === "windows") return path.join("C:", "dune");
-	return path.join(os$2.homedir(), ".cache", "dune");
+	const xdgCacheHome = process$1.env.XDG_CACHE_HOME;
+	if (xdgCacheHome !== void 0 && xdgCacheHome !== "") return path$2.join(xdgCacheHome, "dune");
+	if (PLATFORM === "windows") return path$2.join("C:", "dune");
+	return path$2.join(os.homedir(), ".cache", "dune");
 })();
 
 // node_modules/@actions/glob/lib/internal-glob-options-helper.js
@@ -22833,7 +22878,7 @@ const IS_WINDOWS$5 = process.platform === "win32";
 function dirname(p) {
 	p = safeTrimTrailingSeparator(p);
 	if (IS_WINDOWS$5 && /^\\\\[^\\]+(\\[^\\]+)?$/.test(p)) return p;
-	let result = path$2.dirname(p);
+	let result = path$1.dirname(p);
 	if (IS_WINDOWS$5 && /^\\\\[^\\]+\\[^\\]+\\$/.test(result)) result = safeTrimTrailingSeparator(result);
 	return result;
 }
@@ -22863,7 +22908,7 @@ function ensureAbsoluteRoot(root, itemPath) {
 		}
 	}
 	assert(hasAbsoluteRoot(root), `ensureAbsoluteRoot parameter 'root' must have an absolute root`);
-	if (root.endsWith("/") || IS_WINDOWS$5 && root.endsWith("\\")) {} else root += path$2.sep;
+	if (root.endsWith("/") || IS_WINDOWS$5 && root.endsWith("\\")) {} else root += path$1.sep;
 	return root + itemPath;
 }
 /**
@@ -22904,8 +22949,8 @@ function normalizeSeparators(p) {
 function safeTrimTrailingSeparator(p) {
 	if (!p) return "";
 	p = normalizeSeparators(p);
-	if (!p.endsWith(path$2.sep)) return p;
-	if (p === path$2.sep) return p;
+	if (!p.endsWith(path$1.sep)) return p;
+	if (p === path$1.sep) return p;
 	if (IS_WINDOWS$5 && /^[A-Z]:\\$/i.test(p)) return p;
 	return p.substr(0, p.length - 1);
 }
@@ -22978,22 +23023,6 @@ function partialMatch(patterns, itemPath) {
 }
 
 // node_modules/balanced-match/dist/esm/index.js
-const balanced = (a, b, str) => {
-	const ma = a instanceof RegExp ? maybeMatch(a, str) : a;
-	const mb = b instanceof RegExp ? maybeMatch(b, str) : b;
-	const r = ma !== null && mb != null && range$1(ma, mb, str);
-	return r && {
-		start: r[0],
-		end: r[1],
-		pre: str.slice(0, r[0]),
-		body: str.slice(r[0] + ma.length, r[1]),
-		post: str.slice(r[1] + mb.length)
-	};
-};
-const maybeMatch = (reg, str) => {
-	const m = str.match(reg);
-	return m ? m[0] : null;
-};
 const range$1 = (a, b, str) => {
 	let begs, beg, left, right = void 0, result;
 	let ai = str.indexOf(a);
@@ -23026,11 +23055,11 @@ const range$1 = (a, b, str) => {
 };
 
 // node_modules/brace-expansion/dist/esm/index.js
-const escSlash = "\0SLASH" + Math.random() + "\0";
-const escOpen = "\0OPEN" + Math.random() + "\0";
-const escClose = "\0CLOSE" + Math.random() + "\0";
-const escComma = "\0COMMA" + Math.random() + "\0";
-const escPeriod = "\0PERIOD" + Math.random() + "\0";
+const escSlash = "\0SLASH" + Math.random().toFixed(16) + "\0";
+const escOpen = "\0OPEN" + Math.random().toFixed(16) + "\0";
+const escClose = "\0CLOSE" + Math.random().toFixed(16) + "\0";
+const escComma = "\0COMMA" + Math.random().toFixed(16) + "\0";
+const escPeriod = "\0PERIOD" + Math.random().toFixed(16) + "\0";
 const escSlashPattern = new RegExp(escSlash, "g");
 const escOpenPattern = new RegExp(escOpen, "g");
 const escClosePattern = new RegExp(escClose, "g");
@@ -23045,28 +23074,80 @@ const EXPANSION_MAX = 1e5;
 const EXPANSION_MAX_LENGTH = 4e6;
 const EXPANSION_MAX_DEPTH = 1e3;
 const EXPANSION_MAX_REWRITES = 1e3;
+const EXPANSION_MAX_STEPS = 2e7;
+const CALL_STEPS = 16;
 function numeric(str) {
 	return !isNaN(str) ? parseInt(str, 10) : str.charCodeAt(0);
 }
 function escapeBraces(str) {
+	if (str.indexOf("\\") === -1) return str;
 	return str.replace(slashPattern, escSlash).replace(openPattern, escOpen).replace(closePattern, escClose).replace(commaPattern, escComma).replace(periodPattern, escPeriod);
 }
 function unescapeBraces(str) {
+	if (str.indexOf("\0") === -1) return str;
 	return str.replace(escSlashPattern, "\\").replace(escOpenPattern, "{").replace(escClosePattern, "}").replace(escCommaPattern, ",").replace(escPeriodPattern, ".");
 }
 function pushAll(target, items) {
 	for (let i = 0; i < items.length; i++) target.push(items[i]);
 }
+function balancedWithBudget(str, masked, budget) {
+	if (budget.remaining < 0) return;
+	const r = range$1("{", "}", masked);
+	const unmatched = r !== void 0 && masked.indexOf("{") < r[0];
+	budget.remaining -= r && !unmatched ? r[1] + 1 : str.length;
+	if (!r || budget.remaining < 0) return;
+	return {
+		end: r[1],
+		pre: str.slice(0, r[0]),
+		body: str.slice(r[0] + 1, r[1]),
+		post: str.slice(r[1] + 1),
+		unmatched
+	};
+}
+function maskUnmatchedOpens(masked, budget) {
+	budget.remaining -= masked.length;
+	const open = [];
+	for (let i = 0; i < masked.length; i++) {
+		const c = masked.charCodeAt(i);
+		if (c === 123) open.push(i);
+		else if (c === 125 && open.length) open.pop();
+	}
+	let out = "";
+	let last = 0;
+	for (let i = 0; i < open.length; i++) {
+		const at = open[i];
+		out += masked.slice(last, at) + "\0";
+		last = at + 1;
+	}
+	return out + masked.slice(last);
+}
+function commaSetFollows(str, budget) {
+	budget.remaining -= str.length;
+	if (budget.remaining < 0) return false;
+	let close = false;
+	for (let i = str.length - 1; i >= 0; i--) {
+		const c = str.charCodeAt(i);
+		if (c === 125) close = true;
+		else if (c === 10 || c === 13 || c === 8232 || c === 8233) close = false;
+		else if (c === 44 && close && str.charCodeAt(i + 1) !== 44) return true;
+	}
+	return false;
+}
 /**
 * Basically just str.split(","), but handling cases
 * where we have nested braced sections, which should be
 * treated as individual members, like {a,{b,c},d}
+*
+* Returns `undefined` if the step budget runs out before the whole set is
+* split, since splitting what is left on every comma would tear apart the
+* nested sets it still holds.
 */
-function parseCommaParts(str) {
+function parseCommaParts(str, budget) {
 	const parts = [];
 	let carry = "";
 	for (;;) {
-		const m = balanced("{", "}", str);
+		const m = balancedWithBudget(str, str, budget);
+		if (budget.remaining < 0) return;
 		if (!m) {
 			const tail = str.split(",");
 			tail[0] = carry + tail[0];
@@ -23086,11 +23167,18 @@ function parseCommaParts(str) {
 		str = post;
 	}
 }
+function bound(value, fallback) {
+	return value === void 0 || isNaN(value) ? fallback : value;
+}
 function expand$1(str, options = {}) {
 	if (!str) return [];
-	const { max = EXPANSION_MAX, maxLength = EXPANSION_MAX_LENGTH, maxDepth = EXPANSION_MAX_DEPTH, maxRewrites = EXPANSION_MAX_REWRITES } = options;
+	const max = bound(options.max, EXPANSION_MAX);
+	const maxLength = bound(options.maxLength, EXPANSION_MAX_LENGTH);
+	const maxDepth = bound(options.maxDepth, EXPANSION_MAX_DEPTH);
+	const maxRewrites = bound(options.maxRewrites, EXPANSION_MAX_REWRITES);
+	const maxSteps = bound(options.maxSteps, EXPANSION_MAX_STEPS);
 	if (str.slice(0, 2) === "{}") str = "\\{\\}" + str.slice(2);
-	return expand_(escapeBraces(str), max, maxLength, maxDepth, 0, maxRewrites, true).map(unescapeBraces);
+	return expand_(escapeBraces(str), max, maxLength, maxDepth, 0, maxRewrites, { remaining: maxSteps }, true).map(unescapeBraces);
 }
 function embrace(str) {
 	return "{" + str + "}";
@@ -23104,20 +23192,29 @@ function lte(i, y) {
 function gte(i, y) {
 	return i >= y;
 }
-function combine(acc, pre, values, max, maxLength, dropEmpties) {
+function combine(acc, pre, values, max, maxLength, dropEmpties, budget) {
 	const out = [];
 	let length = 0;
-	for (let a = 0; a < acc.length; a++) for (let v = 0; v < values.length; v++) {
-		if (out.length >= max) return out;
-		const expansion = acc[a] + pre + values[v];
-		if (dropEmpties && !expansion) continue;
-		if (length + expansion.length > maxLength) return out;
-		out.push(expansion);
-		length += expansion.length;
+	let nonEmpty;
+	outer: for (let a = 0; a < acc.length; a++) {
+		const prefix = acc[a] + pre;
+		let vs = values;
+		if (dropEmpties && !prefix) {
+			if (!nonEmpty) nonEmpty = values.filter((v) => v);
+			vs = nonEmpty;
+		}
+		for (let v = 0; v < vs.length; v++) {
+			if (out.length >= max) break outer;
+			const expansion = prefix + vs[v];
+			if (length + expansion.length > maxLength) break outer;
+			out.push(expansion);
+			length += expansion.length;
+		}
 	}
+	budget.remaining -= out.length;
 	return out;
 }
-function expandSequence(body, isAlphaSequence, max, maxLength) {
+function expandSequence(body, isAlphaSequence, max, maxLength, budget) {
 	const n = body.split(/\.\./);
 	const N = [];
 	/* c8 ignore start */
@@ -23132,9 +23229,12 @@ function expandSequence(body, isAlphaSequence, max, maxLength) {
 		incr *= -1;
 		test = gte;
 	}
-	const pad = n.some(isPadded);
+	const pad = isPadded(n[0]) || isPadded(n[1]);
+	const cost = pad ? width : 1;
 	let length = 0;
 	for (let i = x; test(i, y) && N.length < max; i += incr) {
+		budget.remaining -= cost;
+		if (budget.remaining < 0) return;
 		let c;
 		if (isAlphaSequence) {
 			c = String.fromCharCode(i);
@@ -23156,21 +23256,26 @@ function expandSequence(body, isAlphaSequence, max, maxLength) {
 	}
 	return N;
 }
-function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, isTop) {
+function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, budget, isTop) {
+	budget.remaining -= CALL_STEPS;
 	if (depth > maxDepth) return [str];
 	let acc = [""];
 	let rewrites = 0;
 	let dropEmpties = false;
 	let firstGroup = true;
+	let masked = str;
 	for (;;) {
-		const m = balanced("{", "}", str);
-		if (!m) return combine(acc, str, [""], max, maxLength, dropEmpties);
+		const m = balancedWithBudget(str, masked, budget);
+		if (!m) return combine(acc, str, [""], max, maxLength, dropEmpties, budget);
+		if (m.unmatched) masked = maskUnmatchedOpens(masked, budget);
 		const pre = m.pre;
+		const literal = () => combine(acc, pre + "{" + m.body + "}" + m.post, [""], max, maxLength, dropEmpties, budget);
 		if (/\$$/.test(pre)) {
-			acc = combine(acc, pre + "{" + m.body + "}", [""], max, maxLength, dropEmpties && !m.post.length);
+			acc = combine(acc, pre + "{" + m.body + "}", [""], max, maxLength, dropEmpties && !m.post.length, budget);
 			firstGroup = false;
 			if (!m.post.length) break;
 			str = m.post;
+			masked = masked.slice(m.end + 1);
 			continue;
 		}
 		const isNumericSequence = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(m.body);
@@ -23178,29 +23283,37 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, isTop) {
 		const isSequence = isNumericSequence || isAlphaSequence;
 		const isOptions = m.body.indexOf(",") >= 0;
 		if (!isSequence && !isOptions) {
-			if (rewrites < maxRewrites && m.post.match(/,(?!,).*\}/)) {
+			if (rewrites < maxRewrites && commaSetFollows(m.post, budget)) {
 				rewrites++;
 				str = m.pre + "{" + m.body + escClose + m.post;
+				masked = masked.slice(0, m.end) + escClose + masked.slice(m.end + 1);
 				isTop = true;
 				continue;
 			}
-			return combine(acc, pre + "{" + m.body + "}" + m.post, [""], max, maxLength, dropEmpties);
+			return literal();
 		}
 		if (firstGroup) {
 			dropEmpties = isTop && !isSequence;
 			firstGroup = false;
 		}
 		let values;
-		if (isSequence) values = expandSequence(m.body, isAlphaSequence, max, maxLength);
-		else {
-			let n = parseCommaParts(m.body);
+		if (isSequence) {
+			values = expandSequence(m.body, isAlphaSequence, max, maxLength, budget);
+			if (!values) return literal();
+		} else {
+			let n = parseCommaParts(m.body, budget);
+			if (!n) return literal();
 			if (n.length === 1 && n[0] !== void 0) {
-				n = expand_(n[0], max, maxLength, maxDepth, depth + 1, maxRewrites, false).map(embrace);
+				n = expand_(n[0], max, maxLength, maxDepth, depth + 1, maxRewrites, budget, false).map(embrace);
+				if (budget.remaining < 0) return literal();
 				/* c8 ignore start */
 				if (n.length === 1) {
-					acc = combine(acc, pre + n[0], [""], max, maxLength, dropEmpties && !m.post.length);
+					const next = combine(acc, pre + n[0], [""], max, maxLength, dropEmpties && !m.post.length, budget);
+					if (budget.remaining < 0) return literal();
+					acc = next;
 					if (!m.post.length) break;
 					str = m.post;
+					masked = masked.slice(m.end + 1);
 					continue;
 				}
 			}
@@ -23209,7 +23322,8 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, isTop) {
 			values = [];
 			let valuesLength = 0;
 			outer: for (let j = 0; j < n.length; j++) {
-				const expanded = expand_(n[j], max, maxLength, maxDepth, depth + 1, maxRewrites, false);
+				const expanded = expand_(n[j], max, maxLength, maxDepth, depth + 1, maxRewrites, budget, false);
+				if (budget.remaining < 0) return literal();
 				for (let k = 0; k < expanded.length; k++) {
 					const v = expanded[k];
 					if (dropsEmpties && !v) continue;
@@ -23219,9 +23333,12 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, isTop) {
 				}
 			}
 		}
-		acc = combine(acc, pre, values, max, maxLength, dropEmpties && !m.post.length);
+		const next = combine(acc, pre, values, max, maxLength, dropEmpties && !m.post.length, budget);
+		if (budget.remaining < 0) return literal();
+		acc = next;
 		if (!m.post.length) break;
 		str = m.post;
+		masked = masked.slice(m.end + 1);
 	}
 	return acc;
 }
@@ -23965,12 +24082,12 @@ const qmarksTestNoExtDot = ([$0]) => {
 };
 /* c8 ignore start */
 const defaultPlatform = typeof process === "object" && process ? typeof process.env === "object" && process.env && process.env.__MINIMATCH_TESTING_PLATFORM__ || process.platform : "posix";
-const path$1 = {
+const path = {
 	win32: { sep: "\\" },
 	posix: { sep: "/" }
 };
 /* c8 ignore stop */
-const sep$2 = defaultPlatform === "win32" ? path$1.win32.sep : path$1.posix.sep;
+const sep$2 = defaultPlatform === "win32" ? path.win32.sep : path.posix.sep;
 minimatch.sep = sep$2;
 const GLOBSTAR = Symbol("globstar **");
 minimatch.GLOBSTAR = GLOBSTAR;
@@ -24546,12 +24663,12 @@ var Path = class {
 		if (typeof itemPath === "string") {
 			assert(itemPath, `Parameter 'itemPath' must not be empty`);
 			itemPath = safeTrimTrailingSeparator(itemPath);
-			if (!hasRoot(itemPath)) this.segments = itemPath.split(path$2.sep);
+			if (!hasRoot(itemPath)) this.segments = itemPath.split(path$1.sep);
 			else {
 				let remaining = itemPath;
 				let dir = dirname(remaining);
 				while (dir !== remaining) {
-					const basename = path$2.basename(remaining);
+					const basename = path$1.basename(remaining);
 					this.segments.unshift(basename);
 					remaining = dir;
 					dir = dirname(remaining);
@@ -24569,7 +24686,7 @@ var Path = class {
 					assert(segment === dirname(segment), `Parameter 'itemPath' root segment contains information for multiple segments`);
 					this.segments.push(segment);
 				} else {
-					assert(!segment.includes(path$2.sep), `Parameter 'itemPath' contains unexpected path separators`);
+					assert(!segment.includes(path$1.sep), `Parameter 'itemPath' contains unexpected path separators`);
 					this.segments.push(segment);
 				}
 			}
@@ -24580,10 +24697,10 @@ var Path = class {
 	*/
 	toString() {
 		let result = this.segments[0];
-		let skipSlash = result.endsWith(path$2.sep) || IS_WINDOWS$3 && /^[A-Z]:$/i.test(result);
+		let skipSlash = result.endsWith(path$1.sep) || IS_WINDOWS$3 && /^[A-Z]:$/i.test(result);
 		for (let i = 1; i < this.segments.length; i++) {
 			if (skipSlash) skipSlash = false;
-			else result += path$2.sep;
+			else result += path$1.sep;
 			result += this.segments[i];
 		}
 		return result;
@@ -24614,7 +24731,7 @@ var Pattern = class Pattern {
 		}
 		pattern = Pattern.fixupPattern(pattern, homedir);
 		this.segments = new Path(pattern).segments;
-		this.trailingSeparator = normalizeSeparators(pattern).endsWith(path$2.sep);
+		this.trailingSeparator = normalizeSeparators(pattern).endsWith(path$1.sep);
 		pattern = safeTrimTrailingSeparator(pattern);
 		let foundGlob = false;
 		const searchSegments = this.segments.map((x) => Pattern.getLiteral(x)).filter((x) => !foundGlob && !(foundGlob = x === ""));
@@ -24638,7 +24755,7 @@ var Pattern = class Pattern {
 	match(itemPath) {
 		if (this.segments[this.segments.length - 1] === "**") {
 			itemPath = normalizeSeparators(itemPath);
-			if (!itemPath.endsWith(path$2.sep) && this.isImplicitPattern === false) itemPath = `${itemPath}${path$2.sep}`;
+			if (!itemPath.endsWith(path$1.sep) && this.isImplicitPattern === false) itemPath = `${itemPath}${path$1.sep}`;
 		} else itemPath = safeTrimTrailingSeparator(itemPath);
 		if (this.minimatch.match(itemPath)) return this.trailingSeparator ? MatchKind.Directory : MatchKind.All;
 		return MatchKind.None;
@@ -24666,9 +24783,9 @@ var Pattern = class Pattern {
 		assert(literalSegments.every((x, i) => (x !== "." || i === 0) && x !== ".."), `Invalid pattern '${pattern}'. Relative pathing '.' and '..' is not allowed.`);
 		assert(!hasRoot(pattern) || literalSegments[0], `Invalid pattern '${pattern}'. Root segment must not contain globs.`);
 		pattern = normalizeSeparators(pattern);
-		if (pattern === "." || pattern.startsWith(`.${path$2.sep}`)) pattern = Pattern.globEscape(process.cwd()) + pattern.substr(1);
-		else if (pattern === "~" || pattern.startsWith(`~${path$2.sep}`)) {
-			homedir = homedir || os$3.homedir();
+		if (pattern === "." || pattern.startsWith(`.${path$1.sep}`)) pattern = Pattern.globEscape(process.cwd()) + pattern.substr(1);
+		else if (pattern === "~" || pattern.startsWith(`~${path$1.sep}`)) {
+			homedir = homedir || os$1.homedir();
 			assert(homedir, "Unable to determine HOME directory");
 			assert(hasAbsoluteRoot(homedir), `Expected HOME directory to be a rooted path. Actual '${homedir}'`);
 			pattern = Pattern.globEscape(homedir) + pattern.substr(1);
@@ -24882,7 +24999,7 @@ var DefaultGlobber = class DefaultGlobber {
 			for (const searchPath of getSearchPaths(patterns)) {
 				debug(`Search path '${searchPath}'`);
 				try {
-					yield __await(fs$1.promises.lstat(searchPath));
+					yield __await(fs.promises.lstat(searchPath));
 				} catch (err) {
 					if (err.code === "ENOENT") continue;
 					throw err;
@@ -24897,12 +25014,12 @@ var DefaultGlobber = class DefaultGlobber {
 				if (!match && !partialMatch$1) continue;
 				const stats = yield __await(DefaultGlobber.stat(item, options, traversalChain));
 				if (!stats) continue;
-				if (options.excludeHiddenFiles && path$2.basename(item.path).match(/^\./)) continue;
+				if (options.excludeHiddenFiles && path$1.basename(item.path).match(/^\./)) continue;
 				if (stats.isDirectory()) {
 					if (match & MatchKind.Directory && options.matchDirectories) yield yield __await(item.path);
 					else if (!partialMatch$1) continue;
 					const childLevel = item.level + 1;
-					const childItems = (yield __await(fs$1.promises.readdir(item.path))).map((x) => new SearchState(path$2.join(item.path, x), childLevel));
+					const childItems = (yield __await(fs.promises.readdir(item.path))).map((x) => new SearchState(path$1.join(item.path, x), childLevel));
 					stack.push(...childItems.reverse());
 				} else if (match & MatchKind.File) yield yield __await(item.path);
 			}
@@ -24929,7 +25046,7 @@ var DefaultGlobber = class DefaultGlobber {
 		return __awaiter$11(this, void 0, void 0, function* () {
 			let stats;
 			if (options.followSymbolicLinks) try {
-				stats = yield fs$1.promises.stat(item.path);
+				stats = yield fs.promises.stat(item.path);
 			} catch (err) {
 				if (err.code === "ENOENT") {
 					if (options.omitBrokenSymbolicLinks) {
@@ -24940,9 +25057,9 @@ var DefaultGlobber = class DefaultGlobber {
 				}
 				throw err;
 			}
-			else stats = yield fs$1.promises.lstat(item.path);
+			else stats = yield fs.promises.lstat(item.path);
 			if (stats.isDirectory() && options.followSymbolicLinks) {
-				const realPath = yield fs$1.promises.realpath(item.path);
+				const realPath = yield fs.promises.realpath(item.path);
 				while (traversalChain.length >= item.level) traversalChain.pop();
 				if (traversalChain.some((x) => x === realPath)) {
 					debug(`Symlink cycle detected for path '${item.path}' and realpath '${realPath}'`);
@@ -25051,7 +25168,7 @@ var require_constants = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const SEMVER_SPEC_VERSION = "2.0.0";
 	const MAX_LENGTH = 256;
 	const MAX_SAFE_INTEGER = Number.MAX_SAFE_INTEGER || 
-	/* istanbul ignore next */ 9007199254740991;
+	/* istanbul ignore next */ 0x1fffffffffffff;
 	const MAX_SAFE_COMPONENT_LENGTH = 16;
 	const MAX_SAFE_BUILD_LENGTH = 250;
 	const WHITESPACE_CHARACTERS = [
@@ -26946,15 +27063,15 @@ function createTempDirectory() {
 			if (IS_WINDOWS) baseLocation = process.env["USERPROFILE"] || "C:\\";
 			else if (process.platform === "darwin") baseLocation = "/Users";
 			else baseLocation = "/home";
-			tempDirectory = path$2.join(baseLocation, "actions", "temp");
+			tempDirectory = path$1.join(baseLocation, "actions", "temp");
 		}
-		const dest = path$2.join(tempDirectory, crypto$2.randomUUID());
+		const dest = path$1.join(tempDirectory, crypto$1.randomUUID());
 		yield mkdirP(dest);
 		return dest;
 	});
 }
 function getArchiveFileSizeInBytes(filePath) {
-	return fs$1.statSync(filePath).size;
+	return fs.statSync(filePath).size;
 }
 function resolvePaths(patterns) {
 	return __awaiter$8(this, void 0, void 0, function* () {
@@ -26968,7 +27085,7 @@ function resolvePaths(patterns) {
 				_c = _g.value;
 				_e = false;
 				const file = _c;
-				const relativeFile = path$2.relative(workspace, file).replace(new RegExp(`\\${path$2.sep}`, "g"), "/");
+				const relativeFile = path$1.relative(workspace, file).replace(new RegExp(`\\${path$1.sep}`, "g"), "/");
 				debug(`Matched: ${relativeFile}`);
 				if (relativeFile === "") paths.push(".");
 				else paths.push(`${relativeFile}`);
@@ -26987,7 +27104,7 @@ function resolvePaths(patterns) {
 }
 function unlinkFile(filePath) {
 	return __awaiter$8(this, void 0, void 0, function* () {
-		return util$2.promisify(fs$1.unlink)(filePath);
+		return util.promisify(fs.unlink)(filePath);
 	});
 }
 function getVersion(app_1) {
@@ -27026,7 +27143,7 @@ function getCacheFileName(compressionMethod) {
 }
 function getGnuTarPathOnWindows() {
 	return __awaiter$8(this, void 0, void 0, function* () {
-		if (fs$1.existsSync(GnuTarPathOnWindows)) return GnuTarPathOnWindows;
+		if (fs.existsSync(GnuTarPathOnWindows)) return GnuTarPathOnWindows;
 		return (yield getVersion("tar")).toLowerCase().includes("gnu tar") ? which("tar") : "";
 	});
 }
@@ -27039,7 +27156,7 @@ function getCacheVersion(paths, compressionMethod, enableCrossOsArchive = false)
 	if (compressionMethod) components.push(compressionMethod);
 	if (process.platform === "win32" && !enableCrossOsArchive) components.push("windows-only");
 	components.push(versionSalt);
-	return crypto$2.createHash("sha256").update(components.join("|")).digest("hex");
+	return crypto$1.createHash("sha256").update(components.join("|")).digest("hex");
 }
 function getRuntimeToken() {
 	const token = process.env["ACTIONS_RUNTIME_TOKEN"];
@@ -27086,7 +27203,7 @@ var AbortError$1 = class extends Error {
 
 // node_modules/@typespec/ts-http-runtime/dist/esm/logger/log.js
 function log(message, ...args) {
-	process$1.stderr.write(`${util$1.format(message, ...args)}${EOL$1}`);
+	process$2.stderr.write(`${util$2.format(message, ...args)}${EOL$2}`);
 }
 
 // node_modules/@typespec/ts-http-runtime/dist/esm/env.js
@@ -27096,16 +27213,16 @@ function log(message, ...args) {
 * @internal
 */
 function getEnvironmentVariable(name) {
-	return process$1.env[name];
+	return process$2.env[name];
 }
 /**
 * A constant that indicates whether the environment the code is running is Deno.
 */
-const isDeno = typeof process$1.versions.deno === "string" && process$1.versions.deno.length > 0;
+const isDeno = typeof process$2.versions.deno === "string" && process$2.versions.deno.length > 0;
 /**
 * A constant that indicates whether the environment the code is running is Bun.sh.
 */
-const isBun = typeof process$1.versions.bun === "string" && process$1.versions.bun.length > 0;
+const isBun = typeof process$2.versions.bun === "string" && process$2.versions.bun.length > 0;
 
 // node_modules/@typespec/ts-http-runtime/dist/esm/logger/debug.js
 const debugEnvVariable = getEnvironmentVariable("DEBUG");
@@ -28054,7 +28171,7 @@ var NodeHttpClient = class {
 			...request.requestOverrides
 		};
 		return new Promise((resolve, reject) => {
-			const req = isInsecure ? http$1.request(options, resolve) : https$1.request(options, resolve);
+			const req = isInsecure ? http$2.request(options, resolve) : https$2.request(options, resolve);
 			req.once("error", (err) => {
 				reject(new RestError$1(err.message, {
 					code: err.code ?? RestError$1.REQUEST_SEND_ERROR,
@@ -28080,16 +28197,16 @@ var NodeHttpClient = class {
 	getOrCreateAgent(request, isInsecure) {
 		const disableKeepAlive = request.disableKeepAlive;
 		if (isInsecure) {
-			if (disableKeepAlive) return http$1.globalAgent;
-			if (!this.cachedHttpAgent) this.cachedHttpAgent = new http$1.Agent({ keepAlive: true });
+			if (disableKeepAlive) return http$2.globalAgent;
+			if (!this.cachedHttpAgent) this.cachedHttpAgent = new http$2.Agent({ keepAlive: true });
 			return this.cachedHttpAgent;
 		} else {
-			if (disableKeepAlive && !request.tlsSettings) return https$1.globalAgent;
+			if (disableKeepAlive && !request.tlsSettings) return https$2.globalAgent;
 			const tlsSettings = request.tlsSettings ?? DEFAULT_TLS_SETTINGS;
 			let agent = this.cachedHttpsAgents.get(tlsSettings);
 			if (agent && agent.options.keepAlive === !disableKeepAlive) return agent;
 			logger$4.info("No cached TLS Agent exist, creating a new Agent");
-			agent = new https$1.Agent({
+			agent = new https$2.Agent({
 				keepAlive: !disableKeepAlive,
 				...tlsSettings
 			});
@@ -29444,7 +29561,7 @@ var require_dist$3 = /* @__PURE__ */ __commonJSMin(((exports, module, this$11) =
 			return stack.split("\n").some((l) => l.indexOf("(https.js:") !== -1 || l.indexOf("node:https:") !== -1);
 		}
 		incrementSockets(name) {
-			if (this.maxSockets === Infinity && this.maxTotalSockets === Infinity) return null;
+			if (this.maxSockets === 1e400 && this.maxTotalSockets === 1e400) return null;
 			if (!this.sockets[name]) this.sockets[name] = [];
 			const fakeSocket = new net.Socket({ writable: false });
 			this.sockets[name].push(fakeSocket);
@@ -30250,11 +30367,11 @@ function getHeaderName() {
 * @internal
 */
 async function setPlatformSpecificData(map) {
-	if (process$1 && process$1.versions) {
-		const osInfo = `${os$1.type()} ${os$1.release()}; ${os$1.arch()}`;
-		if (process$1.versions.bun) map.set("Bun", `${process$1.versions.bun} (${osInfo})`);
-		else if (process$1.versions.deno) map.set("Deno", `${process$1.versions.deno} (${osInfo})`);
-		else if (process$1.versions.node) map.set("Node", `${process$1.versions.node} (${osInfo})`);
+	if (process$2 && process$2.versions) {
+		const osInfo = `${os$3.type()} ${os$3.release()}; ${os$3.arch()}`;
+		if (process$2.versions.bun) map.set("Bun", `${process$2.versions.bun} (${osInfo})`);
+		else if (process$2.versions.deno) map.set("Deno", `${process$2.versions.deno} (${osInfo})`);
+		else if (process$2.versions.node) map.set("Node", `${process$2.versions.node} (${osInfo})`);
 	}
 }
 
@@ -32049,10 +32166,9 @@ function getOperationArgumentValueFromParameter(operationArguments, parameter, f
 	} else {
 		if (parameterMapper.required) value = {};
 		for (const [propertyName, propertyPath] of Object.entries(parameterPath)) {
-			const propertyMapper = parameterMapper.type.modelProperties[propertyName];
 			const propertyValue = getOperationArgumentValueFromParameter(operationArguments, {
 				parameterPath: propertyPath,
-				mapper: propertyMapper
+				mapper: parameterMapper.type.modelProperties[propertyName]
 			}, fallbackObject);
 			if (propertyValue !== void 0) {
 				if (!value) value = {};
@@ -33350,9 +33466,9 @@ function readAttributeStr(xmlData, i) {
 * and moving to the next starting position — one full backtrack per
 * position, which is quadratic in the length of the run.
 *
-* A single forward-only scan can never backtrack, so it can't be made slow
-* this way no matter how much whitespace the input contains — it's always
-* proportional to the length of the string, once.
+* The scan is forward-only: the cursor never moves backwards, so each
+* character is visited a constant number of times and the cost is linear
+* in the length of the string.
 *
 * Each returned token mirrors the shape the old regex match array had, so
 * the validation logic below (which reads token[1]..token[6]) didn't need
@@ -33379,7 +33495,7 @@ function scanAttributeTokens(attrStr) {
 		while (i < len && isWhiteSpace(attrStr[i])) i++;
 		if (i >= len) break;
 		if (attrStr[i] === "=") {
-			i = tokenStart + 1;
+			i++;
 			continue;
 		}
 		const leadingWs = attrStr.slice(tokenStart, i);
@@ -34072,7 +34188,7 @@ function normalizeProcessEntities(value, htmlEntities) {
 		enabled: value,
 		maxEntitySize: 1e4,
 		maxExpansionDepth: 1e4,
-		maxTotalExpansions: Infinity,
+		maxTotalExpansions: 1e400,
 		maxExpandedLength: 1e5,
 		maxEntityCount: 1e3,
 		allowedTags: null,
@@ -34083,7 +34199,7 @@ function normalizeProcessEntities(value, htmlEntities) {
 		enabled: value.enabled !== false,
 		maxEntitySize: Math.max(1, value.maxEntitySize ?? 1e4),
 		maxExpansionDepth: Math.max(1, value.maxExpansionDepth ?? 1e4),
-		maxTotalExpansions: Math.max(1, value.maxTotalExpansions ?? Infinity),
+		maxTotalExpansions: Math.max(1, value.maxTotalExpansions ?? 1e400),
 		maxExpandedLength: Math.max(1, value.maxExpandedLength ?? 1e5),
 		maxEntityCount: Math.max(1, value.maxEntityCount ?? 1e3),
 		allowedTags: value.allowedTags ?? null,
@@ -34769,7 +34885,7 @@ function parse_int(numStr, base) {
 * @returns {string|number|null} based on infinity option
 */
 function handleInfinity(str, num, options) {
-	const isPositive = num === Infinity;
+	const isPositive = num === 1e400;
 	switch (options.infinity.toLowerCase()) {
 		case "null": return null;
 		case "infinity": return num;
@@ -36644,7 +36760,10 @@ function resolveNameSpace(tagname) {
 	}
 	return tagname;
 }
-const attrsRegx = /* @__PURE__ */ new RegExp("([^\\s=]+)\\s*(=\\s*(['\"])([\\s\\S]*?)\\3)?", "gm");
+const attrsRegx = /([^\s=]+)\s*(=\s*(?:"([^"]*)"|'([^']*)'))?/gm;
+function attrValue(match) {
+	return match[3] !== void 0 ? match[3] : match[4];
+}
 function buildAttributesMap(attrStr, jPath, tagName, force = false) {
 	const options = this.options;
 	if (force === true || options.ignoreAttributes !== true && typeof attrStr === "string") {
@@ -36656,7 +36775,7 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
 		const rawAttrsForMatcher = {};
 		for (let i = 0; i < len; i++) {
 			const attrName = this.resolveNameSpace(matches[i][1]);
-			const oldVal = matches[i][4];
+			const oldVal = attrValue(matches[i]);
 			if (attrName.length && oldVal !== void 0) {
 				let val = oldVal;
 				if (options.trimValues) val = val.trim();
@@ -36676,7 +36795,7 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
 			if (attrName.length) {
 				if (options.transformAttributeName) aName = options.transformAttributeName(aName);
 				aName = sanitizeName(aName, options);
-				if (matches[i][4] !== void 0) {
+				if (attrValue(matches[i]) !== void 0) {
 					const oldVal = processedVals[i];
 					const newVal = options.attributeValueProcessor(attrName, oldVal, jPathStr);
 					if (newVal === null || newVal === void 0) attrs[aName] = oldVal;
@@ -36931,7 +37050,6 @@ function isItStopNode() {
 * @returns 
 */
 function tagExpWithClosingIndex(xmlData, i, closingChar = ">") {
-	let attrBoundary = 0;
 	const len = xmlData.length;
 	const closeCode0 = closingChar.charCodeAt(0);
 	const closeCode1 = closingChar.length > 1 ? closingChar.charCodeAt(1) : -1;
@@ -36939,10 +37057,10 @@ function tagExpWithClosingIndex(xmlData, i, closingChar = ">") {
 	let segmentStart = i;
 	for (let index = i; index < len; index++) {
 		const code = xmlData.charCodeAt(index);
-		if (attrBoundary) {
-			if (code === attrBoundary) attrBoundary = 0;
-		} else if (code === 34 || code === 39) attrBoundary = code;
-		else if (code === closeCode0) {
+		if (code === 34 || code === 39) {
+			index = xmlData.indexOf(xmlData[index], index + 1);
+			if (index === -1) return;
+		} else if (code === closeCode0) {
 			if (closeCode1 !== -1) {
 				if (xmlData.charCodeAt(index + 1) === closeCode1) {
 					result += xmlData.substring(segmentStart, index);
@@ -36958,7 +37076,7 @@ function tagExpWithClosingIndex(xmlData, i, closingChar = ">") {
 					index
 				};
 			}
-		} else if (code === 9 && !attrBoundary) {
+		} else if (code === 9) {
 			result += xmlData.substring(segmentStart, index) + " ";
 			segmentStart = index + 1;
 		}
@@ -37272,7 +37390,7 @@ function resolveName(name, isAttribute, options, matcher, validator) {
 }
 
 // node_modules/fast-xml-builder/src/orderedJs2Xml.js
-const EOL$2 = "\n";
+const EOL = "\n";
 /**
 * Detect XML version from the first element of the ordered array input.
 * The first element must be a ?xml processing instruction with a version attribute.
@@ -37300,7 +37418,7 @@ function detectXmlVersionFromArray(jArray, options) {
 */
 function toXml(jArray, options) {
 	let indentation = "";
-	if (options.format) indentation = EOL$2;
+	if (options.format) indentation = EOL;
 	const stopNodeExpressions = [];
 	if (options.stopNodes && Array.isArray(options.stopNodes)) for (let i = 0; i < options.stopNodes.length; i++) {
 		const node = options.stopNodes[i];
@@ -38007,7 +38125,7 @@ var BuffersStream = class extends Readable {
 /**
 * maxBufferLength is max size of each buffer in the pooled buffers.
 */
-const maxBufferLength = buffer.constants.MAX_LENGTH;
+const maxBufferLength = buffer$1.constants.MAX_LENGTH;
 /**
 * This class provides a buffer container which conceptually has no hard size limit.
 * It accepts a capacity, an array of input buffers and the total length of input data.
@@ -46919,7 +47037,7 @@ const accept = {
 		type: { name: "String" }
 	}
 };
-const url$1 = {
+const url = {
 	parameterPath: "url",
 	mapper: {
 		serializedName: "url",
@@ -48498,7 +48616,7 @@ const setPropertiesOperationSpec = {
 		comp,
 		timeoutInSeconds
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		contentType,
 		accept,
@@ -48528,7 +48646,7 @@ const getPropertiesOperationSpec$2 = {
 		comp,
 		timeoutInSeconds
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -48555,7 +48673,7 @@ const getStatisticsOperationSpec = {
 		timeoutInSeconds,
 		comp1
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -48585,7 +48703,7 @@ const listContainersSegmentOperationSpec = {
 		maxPageSize,
 		include
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -48613,7 +48731,7 @@ const getUserDelegationKeyOperationSpec = {
 		timeoutInSeconds,
 		comp3
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		contentType,
 		accept,
@@ -48640,7 +48758,7 @@ const getAccountInfoOperationSpec$2 = {
 		timeoutInSeconds,
 		restype1
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -48667,7 +48785,7 @@ const submitBatchOperationSpec$1 = {
 	},
 	requestBody: body,
 	queryParameters: [timeoutInSeconds, comp4],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		accept,
 		version$1,
@@ -48700,7 +48818,7 @@ const filterBlobsOperationSpec$1 = {
 		comp5,
 		where
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -48907,7 +49025,7 @@ const createOperationSpec$2 = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, restype2],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -48931,7 +49049,7 @@ const getPropertiesOperationSpec$1 = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, restype2],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -48952,7 +49070,7 @@ const deleteOperationSpec$1 = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, restype2],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -48979,7 +49097,7 @@ const setMetadataOperationSpec$1 = {
 		restype2,
 		comp6
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49021,7 +49139,7 @@ const getAccessPolicyOperationSpec = {
 		restype2,
 		comp7
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49047,7 +49165,7 @@ const setAccessPolicyOperationSpec = {
 		restype2,
 		comp7
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		contentType,
 		accept,
@@ -49078,7 +49196,7 @@ const restoreOperationSpec = {
 		restype2,
 		comp8
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49104,7 +49222,7 @@ const renameOperationSpec = {
 		restype2,
 		comp9
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49137,7 +49255,7 @@ const submitBatchOperationSpec = {
 		comp4,
 		restype2
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		accept,
 		version$1,
@@ -49171,7 +49289,7 @@ const filterBlobsOperationSpec = {
 		where,
 		restype2
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49195,7 +49313,7 @@ const acquireLeaseOperationSpec$1 = {
 		restype2,
 		comp10
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49224,7 +49342,7 @@ const releaseLeaseOperationSpec$1 = {
 		restype2,
 		comp10
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49252,7 +49370,7 @@ const renewLeaseOperationSpec$1 = {
 		restype2,
 		comp10
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49280,7 +49398,7 @@ const breakLeaseOperationSpec$1 = {
 		restype2,
 		comp10
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49308,7 +49426,7 @@ const changeLeaseOperationSpec$1 = {
 		restype2,
 		comp10
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49345,7 +49463,7 @@ const listBlobFlatSegmentOperationSpec = {
 		include1,
 		startFrom
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49378,7 +49496,7 @@ const listBlobHierarchySegmentOperationSpec = {
 		startFrom,
 		delimiter
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49402,7 +49520,7 @@ const getAccountInfoOperationSpec$1 = {
 		timeoutInSeconds,
 		restype1
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49694,7 +49812,7 @@ const downloadOperationSpec = {
 		snapshot,
 		versionId
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49730,7 +49848,7 @@ const getPropertiesOperationSpec = {
 		snapshot,
 		versionId
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49764,7 +49882,7 @@ const deleteOperationSpec = {
 		versionId,
 		blobDeleteType
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49791,7 +49909,7 @@ const undeleteOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp8],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49811,7 +49929,7 @@ const setExpiryOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp11],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49833,7 +49951,7 @@ const setHttpHeadersOperationSpec = {
 		}
 	},
 	queryParameters: [comp, timeoutInSeconds],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49870,7 +49988,7 @@ const setImmutabilityPolicyOperationSpec = {
 		versionId,
 		comp12
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49898,7 +50016,7 @@ const deleteImmutabilityPolicyOperationSpec = {
 		versionId,
 		comp12
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49923,7 +50041,7 @@ const setLegalHoldOperationSpec = {
 		versionId,
 		comp13
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49944,7 +50062,7 @@ const setMetadataOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp6],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -49975,7 +50093,7 @@ const acquireLeaseOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp10],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50003,7 +50121,7 @@ const releaseLeaseOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp10],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50030,7 +50148,7 @@ const renewLeaseOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp10],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50057,7 +50175,7 @@ const changeLeaseOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp10],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50085,7 +50203,7 @@ const breakLeaseOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp10],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50112,7 +50230,7 @@ const createSnapshotOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp14],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50143,7 +50261,7 @@ const startCopyFromURLOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50183,7 +50301,7 @@ const copyFromURLOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50230,7 +50348,7 @@ const abortCopyFromURLOperationSpec = {
 		comp15,
 		copyId
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50258,7 +50376,7 @@ const setTierOperationSpec = {
 		versionId,
 		comp16
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50286,7 +50404,7 @@ const getAccountInfoOperationSpec = {
 		timeoutInSeconds,
 		restype1
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50324,7 +50442,7 @@ const queryOperationSpec = {
 		snapshot,
 		comp17
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		contentType,
 		accept,
@@ -50364,7 +50482,7 @@ const getTagsOperationSpec = {
 		versionId,
 		comp18
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50395,7 +50513,7 @@ const setTagsOperationSpec = {
 		versionId,
 		comp18
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		contentType,
 		accept,
@@ -50557,7 +50675,7 @@ const createOperationSpec$1 = {
 		}
 	},
 	queryParameters: [timeoutInSeconds],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50604,7 +50722,7 @@ const uploadPagesOperationSpec = {
 	},
 	requestBody: body1,
 	queryParameters: [timeoutInSeconds, comp19],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50645,7 +50763,7 @@ const clearPagesOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp19],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50681,7 +50799,7 @@ const uploadPagesFromURLOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp19],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50736,7 +50854,7 @@ const getPageRangesOperationSpec = {
 		snapshot,
 		comp20
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50773,7 +50891,7 @@ const getPageRangesDiffOperationSpec = {
 		comp20,
 		prevsnapshot
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50801,7 +50919,7 @@ const resizeOperationSpec = {
 		}
 	},
 	queryParameters: [comp, timeoutInSeconds],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50832,7 +50950,7 @@ const updateSequenceNumberOperationSpec = {
 		}
 	},
 	queryParameters: [comp, timeoutInSeconds],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50860,7 +50978,7 @@ const copyIncrementalOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp21],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50950,7 +51068,7 @@ const createOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -50994,7 +51112,7 @@ const appendBlockOperationSpec = {
 	},
 	requestBody: body1,
 	queryParameters: [timeoutInSeconds, comp22],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -51032,7 +51150,7 @@ const appendBlockFromUrlOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp22],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -51076,7 +51194,7 @@ const sealOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds, comp23],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -51218,7 +51336,7 @@ const uploadOperationSpec = {
 	},
 	requestBody: body1,
 	queryParameters: [timeoutInSeconds],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -51267,7 +51385,7 @@ const putBlobFromUrlOperationSpec = {
 		}
 	},
 	queryParameters: [timeoutInSeconds],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -51325,7 +51443,7 @@ const stageBlockOperationSpec = {
 		comp24,
 		blockId
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -51360,7 +51478,7 @@ const stageBlockFromURLOperationSpec = {
 		comp24,
 		blockId
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -51397,7 +51515,7 @@ const commitBlockListOperationSpec = {
 	},
 	requestBody: blocks,
 	queryParameters: [timeoutInSeconds, comp25],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		contentType,
 		accept,
@@ -51452,7 +51570,7 @@ const getBlockListOperationSpec = {
 		comp25,
 		listType
 	],
-	urlParameters: [url$1],
+	urlParameters: [url],
 	headerParameters: [
 		version$1,
 		requestId,
@@ -55486,7 +55604,7 @@ async function streamToBuffer(stream, buffer, offset, end, encoding) {
 */
 async function readStreamToLocalFile(rs, file) {
 	return new Promise((resolve, reject) => {
-		const ws = fs.createWriteStream(file);
+		const ws = fs$1.createWriteStream(file);
 		rs.on("error", (err) => {
 			reject(err);
 		});
@@ -55502,8 +55620,8 @@ async function readStreamToLocalFile(rs, file) {
 *
 * Promisified version of fs.stat().
 */
-const fsStat = util$1.promisify(fs.stat);
-const fsCreateReadStream = fs.createReadStream;
+const fsStat = util$2.promisify(fs$1.stat);
+const fsCreateReadStream = fs$1.createReadStream;
 
 // node_modules/@azure/storage-blob/dist/esm/Clients.js
 /**
@@ -57256,7 +57374,7 @@ var BlockBlobClient = class BlockBlobClient extends BlobClient {
 			return this.uploadSeekableInternal((offset, count) => {
 				return () => fsCreateReadStream(filePath, {
 					autoClose: true,
-					end: count ? offset + count - 1 : Infinity,
+					end: count ? offset + count - 1 : 1e400,
 					start: offset
 				});
 			}, size, {
@@ -58208,7 +58326,7 @@ function uploadCacheArchiveSDK(signedUploadURL, archivePath, options) {
 		const uploadOptions = {
 			blockSize: options === null || options === void 0 ? void 0 : options.uploadChunkSize,
 			concurrency: options === null || options === void 0 ? void 0 : options.uploadConcurrency,
-			maxSingleShotSize: 134217728,
+			maxSingleShotSize: 0x8000000,
 			onProgress: uploadProgress.onProgress()
 		};
 		try {
@@ -58364,7 +58482,7 @@ var __awaiter$5 = void 0 && (void 0).__awaiter || function(thisArg, _arguments, 
 */
 function pipeResponseToStream(response, output) {
 	return __awaiter$5(this, void 0, void 0, function* () {
-		yield util$2.promisify(stream$1.pipeline)(response.message, output);
+		yield util.promisify(stream.pipeline)(response.message, output);
 	});
 }
 /**
@@ -58467,7 +58585,7 @@ var DownloadProgress = class {
 */
 function downloadCacheHttpClient(archiveLocation, archivePath) {
 	return __awaiter$5(this, void 0, void 0, function* () {
-		const writeStream = fs$1.createWriteStream(archivePath);
+		const writeStream = fs.createWriteStream(archivePath);
 		const httpClient = new HttpClient("actions/cache");
 		const downloadResponse = yield retryHttpClientResponse("downloadCache", () => __awaiter$5(this, void 0, void 0, function* () {
 			return httpClient.get(archiveLocation);
@@ -58494,7 +58612,7 @@ function downloadCacheHttpClient(archiveLocation, archivePath) {
 function downloadCacheHttpClientConcurrent(archiveLocation, archivePath, options) {
 	return __awaiter$5(this, void 0, void 0, function* () {
 		var _a;
-		const archiveDescriptor = yield fs$1.promises.open(archivePath, "w");
+		const archiveDescriptor = yield fs.promises.open(archivePath, "w");
 		const httpClient = new HttpClient("actions/cache", void 0, {
 			socketTimeout: options.timeoutInMs,
 			keepAlive: true
@@ -58589,9 +58707,9 @@ function downloadCacheStorageSDK(archiveLocation, archivePath, options) {
 			debug("Unable to determine content length, downloading file with http-client...");
 			yield downloadCacheHttpClient(archiveLocation, archivePath);
 		} else {
-			const maxSegmentSize = Math.min(134217728, buffer$1.constants.MAX_LENGTH);
+			const maxSegmentSize = Math.min(0x8000000, buffer.constants.MAX_LENGTH);
 			const downloadProgress = new DownloadProgress(contentLength);
-			const fd = fs$1.openSync(archivePath, "w");
+			const fd = fs.openSync(archivePath, "w");
 			try {
 				downloadProgress.startDisplayTimer();
 				const controller = new AbortController();
@@ -58608,11 +58726,11 @@ function downloadCacheStorageSDK(archiveLocation, archivePath, options) {
 					if (result === "timeout") {
 						controller.abort();
 						throw new Error("Aborting cache download as the download time exceeded the timeout.");
-					} else if (Buffer.isBuffer(result)) fs$1.writeFileSync(fd, result);
+					} else if (Buffer.isBuffer(result)) fs.writeFileSync(fd, result);
 				}
 			} finally {
 				downloadProgress.stopDisplayTimer();
-				fs$1.closeSync(fd);
+				fs.closeSync(fd);
 			}
 		}
 	});
@@ -58649,7 +58767,7 @@ function getUploadOptions(copy) {
 	* Add env var overrides
 	*/
 	result.uploadConcurrency = !isNaN(Number(process.env["CACHE_UPLOAD_CONCURRENCY"])) ? Math.min(32, Number(process.env["CACHE_UPLOAD_CONCURRENCY"])) : result.uploadConcurrency;
-	result.uploadChunkSize = !isNaN(Number(process.env["CACHE_UPLOAD_CHUNK_SIZE"])) ? Math.min(134217728, Number(process.env["CACHE_UPLOAD_CHUNK_SIZE"]) * 1024 * 1024) : result.uploadChunkSize;
+	result.uploadChunkSize = !isNaN(Number(process.env["CACHE_UPLOAD_CHUNK_SIZE"])) ? Math.min(0x8000000, Number(process.env["CACHE_UPLOAD_CHUNK_SIZE"]) * 1024 * 1024) : result.uploadChunkSize;
 	debug(`Use Azure SDK: ${result.useAzureSdk}`);
 	debug(`Upload concurrency: ${result.uploadConcurrency}`);
 	debug(`Upload chunk size: ${result.uploadChunkSize}`);
@@ -58935,7 +59053,7 @@ function uploadFile(httpClient, cacheId, archivePath, options) {
 	return __awaiter$4(this, void 0, void 0, function* () {
 		const fileSize = getArchiveFileSizeInBytes(archivePath);
 		const resourceUrl = getCacheApiUrl(`caches/${cacheId.toString()}`);
-		const fd = fs$1.openSync(archivePath, "r");
+		const fd = fs.openSync(archivePath, "r");
 		const uploadOptions = getUploadOptions(options);
 		const concurrency = assertDefined("uploadConcurrency", uploadOptions.uploadConcurrency);
 		const maxChunkSize = assertDefined("uploadChunkSize", uploadOptions.uploadChunkSize);
@@ -58949,7 +59067,7 @@ function uploadFile(httpClient, cacheId, archivePath, options) {
 					const start = offset;
 					const end = offset + chunkSize - 1;
 					offset += maxChunkSize;
-					yield uploadChunk(httpClient, resourceUrl, () => fs$1.createReadStream(archivePath, {
+					yield uploadChunk(httpClient, resourceUrl, () => fs.createReadStream(archivePath, {
 						fd,
 						start,
 						end,
@@ -58960,7 +59078,7 @@ function uploadFile(httpClient, cacheId, archivePath, options) {
 				}
 			})));
 		} finally {
-			fs$1.closeSync(fd);
+			fs.closeSync(fd);
 		}
 	});
 }
@@ -59361,8 +59479,8 @@ var require_goog_varint = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*/
 	function int64toString(bitsLow, bitsHigh) {
 		if (bitsHigh >>> 0 <= 2097151) return "" + (TWO_PWR_32_DBL * bitsHigh + (bitsLow >>> 0));
-		let low = bitsLow & 16777215;
-		let mid = (bitsLow >>> 24 | bitsHigh << 8) >>> 0 & 16777215;
+		let low = bitsLow & 0xffffff;
+		let mid = (bitsLow >>> 24 | bitsHigh << 8) >>> 0 & 0xffffff;
 		let high = bitsHigh >> 16 & 65535;
 		let digitA = low + mid * 6777216 + high * 6710656;
 		let digitB = mid + high * 8147497;
@@ -59471,7 +59589,7 @@ var require_pb_long = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	const RE_DECIMAL_STR = /^-?[0-9]+$/;
 	const TWO_PWR_32_DBL = 4294967296;
-	const HALF_2_PWR_32 = 2147483648;
+	const HALF_2_PWR_32 = 0x80000000;
 	var SharedPbLong = class {
 		/**
 		* Create a new instance with the given bits.
@@ -59835,9 +59953,9 @@ var require_assert = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.assertNever = assertNever;
 	const FLOAT32_MAX = 34028234663852886e22;
 	const FLOAT32_MIN = -34028234663852886e22;
-	const UINT32_MAX = 4294967295;
-	const INT32_MAX = 2147483647;
-	const INT32_MIN = -2147483648;
+	const UINT32_MAX = 0xffffffff;
+	const INT32_MAX = 0x7fffffff;
+	const INT32_MIN = -0x80000000;
 	function assertInt32(arg) {
 		if (typeof arg !== "number") throw new Error("invalid int 32: " + typeof arg);
 		if (!Number.isInteger(arg) || arg > INT32_MAX || arg < INT32_MIN) throw new Error("invalid int 32: " + arg);
@@ -60784,6 +60902,12 @@ var require_reflection_json_reader = /* @__PURE__ */ __commonJSMin(((exports) =>
 						if (json === null) return "";
 						if (typeof json !== "string") {
 							e = "extra whitespace";
+							break;
+						}
+						try {
+							encodeURIComponent(json);
+						} catch (e) {
+							e = "invalid UTF8";
 							break;
 						}
 						return json;
@@ -64248,12 +64372,12 @@ function getTarArgs(tarPath_1, compressionMethod_1, type_1) {
 		const BSD_TAR_ZSTD = tarPath.type === ArchiveToolType.BSD && compressionMethod !== CompressionMethod.Gzip && IS_WINDOWS;
 		switch (type) {
 			case "create":
-				args.push("--posix", "-cf", BSD_TAR_ZSTD ? tarFile : cacheFileName.replace(new RegExp(`\\${path$2.sep}`, "g"), "/"), "--exclude", BSD_TAR_ZSTD ? tarFile : cacheFileName.replace(new RegExp(`\\${path$2.sep}`, "g"), "/"), "-P", "-C", workingDirectory.replace(new RegExp(`\\${path$2.sep}`, "g"), "/"), "--files-from", ManifestFilename);
+				args.push("--posix", "-cf", BSD_TAR_ZSTD ? tarFile : cacheFileName.replace(new RegExp(`\\${path$1.sep}`, "g"), "/"), "--exclude", BSD_TAR_ZSTD ? tarFile : cacheFileName.replace(new RegExp(`\\${path$1.sep}`, "g"), "/"), "-P", "-C", workingDirectory.replace(new RegExp(`\\${path$1.sep}`, "g"), "/"), "--files-from", ManifestFilename);
 				break;
 			case "extract":
-				args.push("-xf", BSD_TAR_ZSTD ? tarFile : archivePath.replace(new RegExp(`\\${path$2.sep}`, "g"), "/"), "-P", "-C", BSD_TAR_ZSTD ? quoteAbsolutePath(workingDirectory) : workingDirectory.replace(new RegExp(`\\${path$2.sep}`, "g"), "/"));
+				args.push("-xf", BSD_TAR_ZSTD ? tarFile : archivePath.replace(new RegExp(`\\${path$1.sep}`, "g"), "/"), "-P", "-C", BSD_TAR_ZSTD ? quoteAbsolutePath(workingDirectory) : workingDirectory.replace(new RegExp(`\\${path$1.sep}`, "g"), "/"));
 				break;
-			case "list": args.push("-tf", BSD_TAR_ZSTD ? tarFile : archivePath.replace(new RegExp(`\\${path$2.sep}`, "g"), "/"), "-P");
+			case "list": args.push("-tf", BSD_TAR_ZSTD ? tarFile : archivePath.replace(new RegExp(`\\${path$1.sep}`, "g"), "/"), "-P");
 		}
 		if (tarPath.type === ArchiveToolType.GNU) switch (process.platform) {
 			case "win32":
@@ -64284,7 +64408,7 @@ function getWorkingDirectory() {
 	return (_a = process.env["GITHUB_WORKSPACE"]) !== null && _a !== void 0 ? _a : process.cwd();
 }
 function quoteAbsolutePath(filePath) {
-	return `"${path$2.resolve(filePath).replace(new RegExp(`\\${path$2.sep}`, "g"), "/")}"`;
+	return `"${path$1.resolve(filePath).replace(new RegExp(`\\${path$1.sep}`, "g"), "/")}"`;
 }
 function getDecompressionProgram(tarPath, compressionMethod, archivePath) {
 	return __awaiter$2(this, void 0, void 0, function* () {
@@ -64311,12 +64435,12 @@ function getCompressionProgram(tarPath, compressionMethod) {
 		switch (compressionMethod) {
 			case CompressionMethod.Zstd: return BSD_TAR_ZSTD ? [
 				"zstd -T0 --long=30 --force -o",
-				cacheFileName.replace(new RegExp(`\\${path$2.sep}`, "g"), "/"),
+				cacheFileName.replace(new RegExp(`\\${path$1.sep}`, "g"), "/"),
 				TarFilename
 			] : ["--use-compress-program", IS_WINDOWS ? "\"zstd -T0 --long=30\"" : "zstdmt --long=30"];
 			case CompressionMethod.ZstdWithoutLong: return BSD_TAR_ZSTD ? [
 				"zstd -T0 --force -o",
-				cacheFileName.replace(new RegExp(`\\${path$2.sep}`, "g"), "/"),
+				cacheFileName.replace(new RegExp(`\\${path$1.sep}`, "g"), "/"),
 				TarFilename
 			] : ["--use-compress-program", IS_WINDOWS ? "\"zstd -T0\"" : "zstdmt"];
 			default: return ["-z"];
@@ -64364,7 +64488,7 @@ function extractTar(archivePath, compressionMethod) {
 }
 function createTar(archiveFolder, sourceDirectories, compressionMethod) {
 	return __awaiter$2(this, void 0, void 0, function* () {
-		writeFileSync(path$2.join(archiveFolder, ManifestFilename), sourceDirectories.join("\n"));
+		writeFileSync(path$1.join(archiveFolder, ManifestFilename), sourceDirectories.join("\n"));
 		const { commands } = yield getCommands(compressionMethod, "create");
 		yield execCommands(commands, archiveFolder);
 	});
@@ -64540,7 +64664,7 @@ function restoreCacheV1(paths_1, primaryKey_1, restoreKeys_1, options_1) {
 				info("Lookup only - skipping download");
 				return cacheEntry.cacheKey;
 			}
-			archivePath = path$2.join(yield createTempDirectory(), getCacheFileName(compressionMethod));
+			archivePath = path$1.join(yield createTempDirectory(), getCacheFileName(compressionMethod));
 			debug(`Archive Path: ${archivePath}`);
 			yield downloadCache(cacheEntry.archiveLocation, archivePath, options);
 			if (isDebug()) yield listTar(archivePath, compressionMethod);
@@ -64610,7 +64734,7 @@ function restoreCacheV2(paths_1, primaryKey_1, restoreKeys_1, options_1) {
 				info("Lookup only - skipping download");
 				return response.matchedKey;
 			}
-			archivePath = path$2.join(yield createTempDirectory(), getCacheFileName(compressionMethod));
+			archivePath = path$1.join(yield createTempDirectory(), getCacheFileName(compressionMethod));
 			debug(`Archive path: ${archivePath}`);
 			debug(`Starting download of archive to: ${archivePath}`);
 			yield downloadCache(response.signedDownloadUrl, archivePath, options);
@@ -64680,12 +64804,12 @@ function saveCacheV1(paths_1, key_1, options_1) {
 		debug(`${JSON.stringify(cachePaths)}`);
 		if (cachePaths.length === 0) throw new Error(`Path Validation Error: Path(s) specified in the action for caching do(es) not exist, hence no cache is being saved.`);
 		const archiveFolder = yield createTempDirectory();
-		const archivePath = path$2.join(archiveFolder, getCacheFileName(compressionMethod));
+		const archivePath = path$1.join(archiveFolder, getCacheFileName(compressionMethod));
 		debug(`Archive Path: ${archivePath}`);
 		try {
 			yield createTar(archiveFolder, cachePaths, compressionMethod);
 			if (isDebug()) yield listTar(archivePath, compressionMethod);
-			const fileSizeLimit = 10737418240;
+			const fileSizeLimit = 0x280000000;
 			const archiveFileSize = getArchiveFileSizeInBytes(archivePath);
 			debug(`File Size: ${archiveFileSize}`);
 			if (archiveFileSize > fileSizeLimit && !isGhes()) throw new Error(`Cache size of ~${Math.round(archiveFileSize / 1048576)} MB (${archiveFileSize} B) is over the 10GB limit, not saving cache.`);
@@ -64745,7 +64869,7 @@ function saveCacheV2(paths_1, key_1, options_1) {
 		debug(`${JSON.stringify(cachePaths)}`);
 		if (cachePaths.length === 0) throw new Error(`Path Validation Error: Path(s) specified in the action for caching do(es) not exist, hence no cache is being saved.`);
 		const archiveFolder = yield createTempDirectory();
-		const archivePath = path$2.join(archiveFolder, getCacheFileName(compressionMethod));
+		const archivePath = path$1.join(archiveFolder, getCacheFileName(compressionMethod));
 		debug(`Archive Path: ${archivePath}`);
 		try {
 			yield createTar(archiveFolder, cachePaths, compressionMethod);
@@ -64817,7 +64941,7 @@ var Context = class {
 			if (existsSync(process.env.GITHUB_EVENT_PATH)) this.payload = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, { encoding: "utf8" }));
 			else {
 				const path = process.env.GITHUB_EVENT_PATH;
-				process.stdout.write(`GITHUB_EVENT_PATH ${path} does not exist${EOL}`);
+				process.stdout.write(`GITHUB_EVENT_PATH ${path} does not exist${EOL$1}`);
 			}
 		}
 		this.eventName = process.env.GITHUB_EVENT_NAME;
@@ -64875,8 +64999,7 @@ var require_proxy = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	function checkBypass(reqUrl) {
 		if (!reqUrl.hostname) return false;
-		const reqHost = reqUrl.hostname;
-		if (isLoopbackAddress(reqHost)) return true;
+		if (isLoopbackAddress(reqUrl.hostname)) return true;
 		const noProxy = process.env["no_proxy"] || process.env["NO_PROXY"] || "";
 		if (!noProxy) return false;
 		let reqPort;
@@ -68417,12 +68540,12 @@ var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
 	const _psIdSeperator = "--##ID##--";
 	const execOptsWin = {
 		windowsHide: true,
-		maxBuffer: 104857600,
+		maxBuffer: 0x6400000,
 		encoding: "UTF-8",
 		env: Object.assign({}, process.env, { LANG: "en_US.UTF-8" })
 	};
 	const execOptsLinux = {
-		maxBuffer: 104857600,
+		maxBuffer: 0x6400000,
 		encoding: "UTF-8",
 		stdio: [
 			"pipe",
@@ -68685,7 +68808,7 @@ var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
 			], {
 				stdio: "pipe",
 				windowsHide: true,
-				maxBuffer: 104857600,
+				maxBuffer: 0x6400000,
 				encoding: "UTF-8",
 				env: Object.assign({}, process.env, { LANG: "en_US.UTF-8" })
 			});
@@ -68775,7 +68898,7 @@ var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
 						const child = spawn(_powerShell, spanOptions, {
 							stdio: "pipe",
 							windowsHide: true,
-							maxBuffer: 104857600,
+							maxBuffer: 0x6400000,
 							encoding: "UTF-8",
 							env: Object.assign({}, process.env, { LANG: "en_US.UTF-8" })
 						});
@@ -71910,7 +72033,7 @@ var require_network = /* @__PURE__ */ __commonJSMin(((exports) => {
 	function getDarwinNics() {
 		const cmd = "/sbin/ifconfig -v";
 		try {
-			return parseLinesDarwinNics(splitSectionsNics(execSync(cmd, { maxBuffer: 104857600 }).toString().split("\n")));
+			return parseLinesDarwinNics(splitSectionsNics(execSync(cmd, { maxBuffer: 0x6400000 }).toString().split("\n")));
 		} catch {
 			return [];
 		}
@@ -72746,7 +72869,7 @@ var require_network = /* @__PURE__ */ __commonJSMin(((exports) => {
 				if (_linux || _freebsd || _openbsd || _netbsd) {
 					let cmd = "export LC_ALL=C; netstat -tunap | grep \"ESTABLISHED\\|SYN_SENT\\|SYN_RECV\\|FIN_WAIT1\\|FIN_WAIT2\\|TIME_WAIT\\|CLOSE\\|CLOSE_WAIT\\|LAST_ACK\\|LISTEN\\|CLOSING\\|UNKNOWN\"; unset LC_ALL";
 					if (_freebsd || _openbsd || _netbsd) cmd = "export LC_ALL=C; netstat -na | grep \"ESTABLISHED\\|SYN_SENT\\|SYN_RECV\\|FIN_WAIT1\\|FIN_WAIT2\\|TIME_WAIT\\|CLOSE\\|CLOSE_WAIT\\|LAST_ACK\\|LISTEN\\|CLOSING\\|UNKNOWN\"; unset LC_ALL";
-					exec(cmd, { maxBuffer: 104857600 }, (error, stdout) => {
+					exec(cmd, { maxBuffer: 0x6400000 }, (error, stdout) => {
 						let lines = stdout.toString().split("\n");
 						if (!error && (lines.length > 1 || lines[0] !== "")) {
 							lines.forEach((line) => {
@@ -72786,7 +72909,7 @@ var require_network = /* @__PURE__ */ __commonJSMin(((exports) => {
 							resolve(result);
 						} else {
 							cmd = "ss -tunap | grep \"ESTAB\\|SYN-SENT\\|SYN-RECV\\|FIN-WAIT1\\|FIN-WAIT2\\|TIME-WAIT\\|CLOSE\\|CLOSE-WAIT\\|LAST-ACK\\|LISTEN\\|CLOSING\"";
-							exec(cmd, { maxBuffer: 104857600 }, (error, stdout) => {
+							exec(cmd, { maxBuffer: 0x6400000 }, (error, stdout) => {
 								if (!error) stdout.toString().split("\n").forEach((line) => {
 									line = line.replace(/ +/g, " ").split(" ");
 									if (line.length >= 6) {
@@ -72840,8 +72963,8 @@ var require_network = /* @__PURE__ */ __commonJSMin(((exports) => {
 				if (_darwin) {
 					const cmd = "netstat -natvln | head -n2; netstat -natvln | grep \"tcp4\\|tcp6\\|udp4\\|udp6\"";
 					const states = "ESTABLISHED|SYN_SENT|SYN_RECV|FIN_WAIT1|FIN_WAIT_1|FIN_WAIT2|FIN_WAIT_2|TIME_WAIT|CLOSE|CLOSE_WAIT|LAST_ACK|LISTEN|CLOSING|UNKNOWN".split("|");
-					exec(cmd, { maxBuffer: 104857600 }, (error, stdout) => {
-						if (!error) exec("ps -axo pid,command", { maxBuffer: 104857600 }, (err2, stdout2) => {
+					exec(cmd, { maxBuffer: 0x6400000 }, (error, stdout) => {
+						if (!error) exec("ps -axo pid,command", { maxBuffer: 0x6400000 }, (err2, stdout2) => {
 							let processes = stdout2.toString().split("\n");
 							processes = processes.map((line) => {
 								return line.trim().replace(/ +/g, " ");
@@ -72981,7 +73104,7 @@ var require_network = /* @__PURE__ */ __commonJSMin(((exports) => {
 				if (_linux || _freebsd || _openbsd || _netbsd) {
 					const cmd = "ip route get 1";
 					try {
-						exec(cmd, { maxBuffer: 104857600 }, (error, stdout) => {
+						exec(cmd, { maxBuffer: 0x6400000 }, (error, stdout) => {
 							if (!error) {
 								let lines = stdout.toString().split("\n");
 								let parts = (lines && lines[0] ? lines[0] : "").split(" via ");
@@ -73004,14 +73127,14 @@ var require_network = /* @__PURE__ */ __commonJSMin(((exports) => {
 				if (_darwin) {
 					let cmd = "route -n get default";
 					try {
-						exec(cmd, { maxBuffer: 104857600 }, (error, stdout) => {
+						exec(cmd, { maxBuffer: 0x6400000 }, (error, stdout) => {
 							if (!error) {
 								const lines = stdout.toString().split("\n").map((line) => line.trim());
 								result = util.getValue(lines, "gateway");
 							}
 							if (!result) {
 								cmd = "netstat -rn | awk '/default/ {print $2}'";
-								exec(cmd, { maxBuffer: 104857600 }, (error, stdout) => {
+								exec(cmd, { maxBuffer: 0x6400000 }, (error, stdout) => {
 									result = stdout.toString().split("\n").map((line) => line.trim()).find((line) => /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(line));
 									if (callback) callback(result);
 									resolve(result);
@@ -73365,10 +73488,8 @@ var require_osinfo = /* @__PURE__ */ __commonJSMin(((exports) => {
 			process.nextTick(() => {
 				try {
 					exec("findstr /C:\"Detected boot environment\" \"%windir%\\Panther\\setupact.log\"", util.execOptsWin, (error, stdout) => {
-						if (!error) {
-							const line = stdout.toString().split("\n\r")[0];
-							return resolve(line.toLowerCase().indexOf("efi") >= 0);
-						} else exec("echo %firmware_type%", util.execOptsWin, (error, stdout) => {
+						if (!error) return resolve(stdout.toString().split("\n\r")[0].toLowerCase().indexOf("efi") >= 0);
+						else exec("echo %firmware_type%", util.execOptsWin, (error, stdout) => {
 							if (!error) return resolve((stdout.toString() || "").toLowerCase().indexOf("efi") >= 0);
 							else return resolve(false);
 						});
@@ -74951,7 +75072,7 @@ var require_cpu = /* @__PURE__ */ __commonJSMin(((exports) => {
 								const sizeParts = util.getValue(lines, "Installed Size").split(" ");
 								let size = parseInt(sizeParts[0], 10);
 								const unit = sizeParts.length > 1 ? sizeParts[1] : "kb";
-								size = size * (unit === "kb" ? 1024 : unit === "mb" ? 1048576 : unit === "gb" ? 1073741824 : 1);
+								size = size * (unit === "kb" ? 1024 : unit === "mb" ? 1048576 : unit === "gb" ? 0x40000000 : 1);
 								if (cacheType) {
 									if (cacheType === "l1") {
 										result.cache[cacheType + "d"] = size / 2;
@@ -75455,7 +75576,7 @@ var require_cpu = /* @__PURE__ */ __commonJSMin(((exports) => {
 						const sizeParts = util.getValue(lines, "Installed Size").split(" ");
 						let size = parseInt(sizeParts[0], 10);
 						const unit = sizeParts.length > 1 ? sizeParts[1] : "kb";
-						size = size * (unit === "kb" ? 1024 : unit === "mb" ? 1048576 : unit === "gb" ? 1073741824 : 1);
+						size = size * (unit === "kb" ? 1024 : unit === "mb" ? 1048576 : unit === "gb" ? 0x40000000 : 1);
 						if (cacheType) {
 							if (cacheType === "l1") {
 								result[cacheType + "d"] = size / 2;
@@ -76101,7 +76222,7 @@ var require_memory = /* @__PURE__ */ __commonJSMin(((exports) => {
 							const bank = (hasBank ? "BANK " : "DIMM") + lines[0].trim().split("/")[0];
 							const sizeString = util.getValue(lines, "          Size");
 							const size = parseInt(sizeString);
-							const sizeUnit = sizeString.toLowerCase().indexOf("mb") >= 0 ? 1048576 : sizeString.toLowerCase().indexOf("tb") >= 0 ? 1099511627776 : 1073741824;
+							const sizeUnit = sizeString.toLowerCase().indexOf("mb") >= 0 ? 1048576 : sizeString.toLowerCase().indexOf("tb") >= 0 ? 0x10000000000 : 0x40000000;
 							if (size) result.push({
 								size: size * sizeUnit,
 								bank,
@@ -76479,8 +76600,8 @@ var require_graphics = /* @__PURE__ */ __commonJSMin(((exports) => {
 		13: "UDI embedded",
 		14: "SDTVDONGLE",
 		15: "MIRACAST",
-		2147483648: "INTERNAL",
-		4294967295: "RDP"
+		0x80000000: "INTERNAL",
+		0xffffffff: "RDP"
 	};
 	function getVendorFromModel(model) {
 		const manufacturers = [
@@ -77093,7 +77214,7 @@ var require_graphics = /* @__PURE__ */ __commonJSMin(((exports) => {
 							util.noop();
 						}
 						try {
-							stdout = execSync("defaults read /Library/Preferences/com.apple.windowserver.plist 2>/dev/null;defaults read /Library/Preferences/com.apple.windowserver.displays.plist 2>/dev/null; echo \"\"", { maxBuffer: 104857600 });
+							stdout = execSync("defaults read /Library/Preferences/com.apple.windowserver.plist 2>/dev/null;defaults read /Library/Preferences/com.apple.windowserver.displays.plist 2>/dev/null; echo \"\"", { maxBuffer: 0x6400000 });
 							const output = (stdout || "").toString();
 							const obj = util.plistReader(output);
 							if (obj["DisplayAnyUserSets"] && obj["DisplayAnyUserSets"]["Configs"] && obj["DisplayAnyUserSets"]["Configs"][0] && obj["DisplayAnyUserSets"]["Configs"][0]["DisplayConfig"]) {
@@ -79724,7 +79845,7 @@ var require_processes = /* @__PURE__ */ __commonJSMin(((exports) => {
 									let cmd = "cat /proc/stat | grep \"cpu \"";
 									for (const i in result) for (const j in result[i].pids) cmd += ";cat /proc/" + result[i].pids[j] + "/stat";
 									const cpuBaseline = Object.assign({}, _services_cpu);
-									exec(cmd, { maxBuffer: 104857600 }, (error, stdout) => {
+									exec(cmd, { maxBuffer: 0x6400000 }, (error, stdout) => {
 										const curr_processes = stdout.toString().split("\n");
 										const all = parseProcStat(curr_processes.shift());
 										const list_new = {};
@@ -80162,7 +80283,7 @@ var require_processes = /* @__PURE__ */ __commonJSMin(((exports) => {
 						if (_darwin) cmd = "ps -axo pid,ppid,pcpu,pmem,pri,vsz=temp_title_1,rss=temp_title_2,nice,etime=temp_title_3,state,tty,user,command -r";
 						if (_sunos) cmd = "ps -Ao pid,ppid,pcpu,pmem,pri,vsz,rss,nice,stime,s,tty,user,comm";
 						try {
-							exec(cmd, { maxBuffer: 104857600 }, (error, stdout) => {
+							exec(cmd, { maxBuffer: 0x6400000 }, (error, stdout) => {
 								if (!error && stdout.toString().trim()) {
 									result.list = parseProcesses(stdout.toString().split("\n")).slice();
 									result.all = result.list.length;
@@ -80181,7 +80302,7 @@ var require_processes = /* @__PURE__ */ __commonJSMin(((exports) => {
 											cmd += ";cat /proc/" + element.pid + "/stat";
 										});
 										const cpuBaseline = Object.assign({}, _processes_cpu);
-										exec(cmd, { maxBuffer: 104857600 }, (error, stdout) => {
+										exec(cmd, { maxBuffer: 0x6400000 }, (error, stdout) => {
 											const curr_processes = stdout.toString().split("\n");
 											const all = parseProcStat(curr_processes.shift());
 											const list_new = {};
@@ -80219,7 +80340,7 @@ var require_processes = /* @__PURE__ */ __commonJSMin(((exports) => {
 								} else {
 									cmd = "ps -o pid,ppid,vsz,rss,nice,etime,stat,tty,user,comm";
 									if (_sunos) cmd = "ps -o pid,ppid,vsz,rss,nice,etime,s,tty,user,comm";
-									exec(cmd, { maxBuffer: 104857600 }, (error, stdout) => {
+									exec(cmd, { maxBuffer: 0x6400000 }, (error, stdout) => {
 										if (!error) {
 											const lines = stdout.toString().split("\n");
 											lines.shift();
@@ -80554,7 +80675,7 @@ var require_processes = /* @__PURE__ */ __commonJSMin(((exports) => {
 								let cmd = "cat /proc/stat | grep \"cpu \"";
 								for (const i in result) for (const j in result[i].pids) cmd += ";cat /proc/" + result[i].pids[j] + "/stat";
 								const cpuBaseline = Object.assign({}, _process_cpu);
-								exec(cmd, { maxBuffer: 104857600 }, (error, stdout) => {
+								exec(cmd, { maxBuffer: 0x6400000 }, (error, stdout) => {
 									const curr_processes = stdout.toString().split("\n");
 									const all = parseProcStat(curr_processes.shift());
 									const list_new = {};
@@ -82141,7 +82262,7 @@ var require_usb = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return new Promise((resolve) => {
 			process.nextTick(() => {
 				let result = [];
-				if (_linux) exec("export LC_ALL=C; lsusb -v 2>/dev/null; unset LC_ALL", { maxBuffer: 134217728 }, function(error, stdout) {
+				if (_linux) exec("export LC_ALL=C; lsusb -v 2>/dev/null; unset LC_ALL", { maxBuffer: 0x8000000 }, function(error, stdout) {
 					if (!error) {
 						const parts = ("\n\n" + stdout.toString()).split("\n\nBus ");
 						for (let i = 1; i < parts.length; i++) {
@@ -82152,7 +82273,7 @@ var require_usb = /* @__PURE__ */ __commonJSMin(((exports) => {
 					if (callback) callback(result);
 					resolve(result);
 				});
-				if (_darwin) exec("ioreg -p IOUSB -c AppleUSBRootHubDevice -w0 -l", { maxBuffer: 134217728 }, function(error, stdout) {
+				if (_darwin) exec("ioreg -p IOUSB -c AppleUSBRootHubDevice -w0 -l", { maxBuffer: 0x8000000 }, function(error, stdout) {
 					if (!error) {
 						const parts = stdout.toString().split(" +-o ");
 						for (let i = 1; i < parts.length; i++) {
@@ -84068,10 +84189,10 @@ var require_lib = /* @__PURE__ */ __commonJSMin(((exports) => {
 // src/paths.ts
 var import_lib = /* @__PURE__ */ __toESM(require_lib(), 1);
 const toMsysPath = (windowsPath) => {
-	const { root } = path.win32.parse(windowsPath);
+	const { root } = path$2.win32.parse(windowsPath);
 	return `/${root.charAt(0).toLowerCase()}/${windowsPath.slice(root.length).replaceAll("\\", "/")}`;
 };
-const toCygwinPath = (windowsPath) => path.posix.join("/cygdrive", toMsysPath(windowsPath));
+const toCygwinPath = (windowsPath) => path$2.posix.join("/cygdrive", toMsysPath(windowsPath));
 
 // src/cache.ts
 const DUNE_CACHE_KEY_STATE = "dune-cache-key";
@@ -84082,7 +84203,7 @@ const composeDuneCacheKeys = (cachePrefix, ocamlCompiler) => {
 		workflow,
 		job
 	].join(",");
-	const hash = crypto$1.createHash("sha256").update(plainKey).digest("hex");
+	const hash = crypto.createHash("sha256").update(plainKey).digest("hex");
 	const key = `${cachePrefix}-setup-ocaml-dune-${PLATFORM}-${ARCHITECTURE}-${hash}-${runId}`;
 	const restoreKeys = [
 		key,
@@ -84124,7 +84245,7 @@ const composeOpamCacheKeys = async (inputs, opamVersion, ocamlCompiler) => {
 		}
 	}
 	const plainKey = components.join(",");
-	const hash = crypto$1.createHash("sha256").update(plainKey).digest("hex");
+	const hash = crypto.createHash("sha256").update(plainKey).digest("hex");
 	const key = `${inputs.cachePrefix}-setup-ocaml-opam-${hash}`;
 	const restoreKeys = [key];
 	debug(`opam cache key: ${plainKey}`);
@@ -84135,7 +84256,7 @@ const composeOpamCacheKeys = async (inputs, opamVersion, ocamlCompiler) => {
 };
 const composeDuneCachePaths = () => [DUNE_CACHE_ROOT];
 const composeOpamCachePaths = (windowsEnvironment) => {
-	const opamLocalCachePath = path.join(GITHUB_WORKSPACE, "_opam");
+	const opamLocalCachePath = path$2.join(GITHUB_WORKSPACE, "_opam");
 	const paths = [OPAM_ROOT, opamLocalCachePath];
 	if (PLATFORM === "windows") {
 		if (windowsEnvironment === "msys2") paths.push(toMsysPath(opamLocalCachePath));
@@ -84242,6 +84363,7 @@ const trimDuneCache = async (octokit) => {
 
 // node_modules/bottleneck/light.js
 var require_light = /* @__PURE__ */ __commonJSMin(((exports, module, this$1) => {
+	var define;
 	/**
 	* This file contains the Bottleneck library (MIT), compiled to ES2017, and without Clustering support.
 	* https://github.com/SGrondin/bottleneck

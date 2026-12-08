@@ -187,7 +187,7 @@ This action automatically caches the opam root and the local switch (`_opam`) us
 Set `cache: false` to disable all GitHub Actions cache operations performed by this action. The hosted tool cache used for the opam executable remains enabled. This can be useful when restoring `_opam` before this action with a custom cache key. If a local switch already exists, the action reuses it instead of creating a new one.
 
 > [!WARNING]
-> Caching a switch after installing project dependencies can consume substantial cache space and may reuse stale or broken packages. If you manage this cache yourself, use an exact compiler version, include the platform, compiler and lock file in the cache key, then run `opam install . --deps-only --locked` after setup. Custom opam caches are used at your own risk; see [#1098](https://github.com/ocaml/setup-ocaml/issues/1098) for the trade-offs and examples.
+> Caching a switch after installing project dependencies can consume substantial cache space and may reuse stale or broken packages. If you manage this cache yourself, use an exact compiler version, include the platform, compiler and lock file in the cache key, then run `opam install . --deps-only --locked` after setup. Custom opam caches are used at your own risk;
 
 The cache key is computed from the following components:
 

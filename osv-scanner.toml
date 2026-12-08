@@ -1,47 +1,95 @@
 [[IgnoredVulns]]
-id = "GHSA-2mjp-6q6p-2qxm"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-25mm-r35j-6hgm"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
 
 [[IgnoredVulns]]
-id = "GHSA-35p6-xmwp-9g52"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-343g-5v7x-x325"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
 
 [[IgnoredVulns]]
-id = "GHSA-4992-7rv2-5pvq"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-3wwj-8j6r-q339"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
 
 [[IgnoredVulns]]
-id = "GHSA-8xcm-r25x-g524"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-4pf9-5fpx-xmr6"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
 
 [[IgnoredVulns]]
-id = "GHSA-g8m3-5g58-fq7m"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-5qxq-cgm8-6j7r"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
 
 [[IgnoredVulns]]
-id = "GHSA-g9mf-h72j-4rw9"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-6wwr-g865-f46r"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
 
 [[IgnoredVulns]]
-id = "GHSA-m8rv-5g2x-5cg5"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-72fp-85cc-g945"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
 
 [[IgnoredVulns]]
-id = "GHSA-p88m-4jfj-68fv"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-7c32-79xj-j3jp"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
 
 [[IgnoredVulns]]
-id = "GHSA-v3r7-h72x-cjcm"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-9239-v992-p74f"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
 
 [[IgnoredVulns]]
-id = "GHSA-v9p9-hfj2-hcw8"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-98v3-7xjr-fg83"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
 
 [[IgnoredVulns]]
-id = "GHSA-vrm6-8vpv-qv8q"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-9hmx-4f52-v64x"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
 
 [[IgnoredVulns]]
-id = "GHSA-vxpw-j846-p89q"
-reason = "undici vulnerability requires controlling HTTPS_PROXY on the runner, which is not possible for unprivileged attackers on GitHub-hosted runners"
+id = "GHSA-ffhw-4r4q-5cwv"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-gvrf-jx37-rjv5"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-hqgx-p3r3-2cfg"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-jmj2-9c5q-vw73"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-mhqm-9wj8-w7r4"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-mpg7-vg3p-wc3m"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-p96f-8xj2-g85p"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-qv2w-fc3h-pm27"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-rgjp-p5j7-w36x"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-wpwg-r92p-fjjh"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-xm6h-2993-3ch9"
+reason = "tar is a transitive dep of node-gyp, which is only used at install-time to compile the optional fsevents native binding on macOS. fsevents is a devDependency of vite-plus and is never bundled into dist/ or executed during GitHub Actions runs. No exploit path exists in the action runtime."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "ReDoS in minimatch via @actions/glob@0.7.0 (latest). The glob pattern comes from the opam-local-packages action input, which is defined in the caller's workflow YAML. No third party can inject this value without repository write access; the only possible victim is the workflow author themselves (self-DoS). @actions/glob has not released a version using minimatch@11.x yet."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "ReDoS in minimatch via @actions/glob@0.7.0 (latest). The glob pattern comes from the opam-local-packages action input, which is defined in the caller's workflow YAML. No third party can inject this value without repository write access; the only possible victim is the workflow author themselves (self-DoS). @actions/glob has not released a version using minimatch@11.x yet."

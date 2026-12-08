@@ -27,6 +27,7 @@ export default defineConfig({
     rules: {
       "eslint/func-style": "off",
       "eslint/no-eq-null": "off",
+      "promise/prefer-catch": "off",
       "typescript/no-unsafe-assignment": "off",
       "typescript/no-unsafe-call": "off",
       "typescript/no-unsafe-member-access": "off",
