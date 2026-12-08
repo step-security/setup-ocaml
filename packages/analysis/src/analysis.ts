@@ -46,8 +46,8 @@ const createManifest = async (fpath: string) => {
 
 export const analysis = async () => {
   const snapshot = new Snapshot({
-    name: "ocaml/setup-ocaml/analysis",
-    url: "https://github.com/ocaml/setup-ocaml/tree/master/analysis",
+    name: "step-security/setup-ocaml/analysis",
+    url: "https://github.com/step-security/setup-ocaml/tree/master/analysis",
     version: "0.0.0",
   });
   const fpaths = await retrieveOpamLocalPackages();
