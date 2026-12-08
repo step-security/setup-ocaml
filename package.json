@@ -1,6 +1,8 @@
 {
-  "name": "setup-ocaml",
-  "version": "3.8.0",
+  "name": "@step-security/setup-ocaml",
+  "author": "step-security",
+  "publisher": "step-security",
+  "version": "3.9.1",
   "private": true,
   "workspaces": [
     "packages/*"
@@ -11,11 +13,30 @@
     "fix": "vp check --fix",
     "knip": "knip && knip --strict",
     "lint": "vp check",
+    "test": "vp run --recursive test",
+    "test:update": "vp run --recursive test -- -u",
     "typecheck": "vp run --recursive typecheck"
   },
   "devDependencies": {
-    "knip": "6.33.0",
-    "vite-plus": "0.3.0"
+    "knip": "6.43.0",
+    "ultracite": "8.1.0",
+    "vite-plus": "1.4.0"
   },
-  "packageManager": "yarn@4.18.0"
+  "packageManager": "yarn@4.18.1",
+  "homepage": "https://github.com/step-security/setup-ocaml#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/step-security/setup-ocaml.git"
+  },
+  "bugs": {
+    "url": "https://github.com/step-security/setup-ocaml/issues"
+  },
+  "engines": {
+    "node": ">=24",
+    "yarn": ">=4"
+  },
+  "dependencies": {
+    "@actions/core": "^2.0.3",
+    "axios": "^1.22.0"
+  }
 }
