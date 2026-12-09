@@ -90,13 +90,13 @@ When using GitHub-hosted runners, specifying compiler version `4` or `5` should 
 
 #### x86 64 bits
 
-| Version           | Ubuntu             | macOS              | Windows (MinGW-w64) | Windows (MSVC)     |
-| ----------------- | ------------------ | ------------------ | ------------------- | ------------------ |
-| >= 5.3            | :white_check_mark: | :white_check_mark: | :white_check_mark:  | :white_check_mark: |
-| >= 5.0 & <= 5.2   | :white_check_mark: | :white_check_mark: | :white_check_mark:  | :x:                |
-| >= 4.13 & <= 4.14 | :white_check_mark: | :white_check_mark: | :white_check_mark:  | :white_check_mark: |
-| >= 4.02 & <= 4.12 | :white_check_mark: | :white_check_mark: | :x:                 | :x:                |
-| <= 4.01           | :white_check_mark: | :white_check_mark: | :x:                 | :x:                |
+| Version | Ubuntu | macOS | Windows (MinGW-w64) | Windows (MSVC) |
+| --- | --- | --- | --- | --- |
+| >= 5.3 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| >= 5.0 & <= 5.2 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: |
+| >= 4.13 & <= 4.14 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| >= 4.02 & <= 4.12 | :white_check_mark: | :white_check_mark: | :x: | :x: |
+| <= 4.01 | :white_check_mark: | :white_check_mark: | :x: | :x: |
 
 #### ARM 64 bits
 
@@ -142,17 +142,17 @@ steps:
 
 ## Inputs
 
-| Name                      | Required | Description                                                                                                                                                                                                              | Type   | Default                                                     |
-| ------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | ----------------------------------------------------------- |
-| `ocaml-compiler`          | Yes      | The OCaml compiler packages to initialise. Consult the [supported version syntax](#supported-version-syntax) section.                                                                                                    | string |                                                             |
-| `opam-repositories`       | No       | A YAML mapping of opam repository name/URL pairs to use. Repositories listed first take priority over later ones.                                                                                                        | string | `default: git+https://github.com/ocaml/opam-repository.git` |
-| `opam-pin`                | No       | Automatically pin local opam packages (matched by `opam-local-packages`) in the opam switch. Set to `false` to skip pinning.                                                                                             | bool   | `true`                                                      |
-| `opam-local-packages`     | No       | A glob pattern matching the local `.opam` files to be pinned when `opam-pin` is enabled. Consult the [`@actions/glob` documentation](https://github.com/actions/toolkit/tree/main/packages/glob) for supported patterns. | string | `*.opam`                                                    |
-| `opam-disable-sandboxing` | No       | Disable the opam sandboxing feature. opam uses Bubblewrap on Linux and sandbox-exec on macOS. Useful for self-hosted runners where the sandbox tool is not available. On Windows, sandboxing is always disabled.         | bool   | `false`                                                     |
-| `cache`                   | No       | Cache the opam root and local switch using GitHub Actions cache. Set to `false` to disable all GitHub Actions cache operations. This does not affect the hosted tool cache.                                              | bool   | `true`                                                      |
-| `windows-compiler`        | No       | The C compiler toolchain used for building on Windows. Use `mingw` (default) for mingw-w64 (GCC), or `msvc` for the Microsoft Visual C compiler. MSVC requires Visual Studio (pre-installed on GitHub-hosted runners).   | string | `mingw`                                                     |
-| `windows-environment`     | No       | The Unix environment used for building on Windows. Use `cygwin` (default) for opam's internal Cygwin, or `msys2` to use the pre-installed MSYS2 on GitHub-hosted runners.                                                | string | `cygwin`                                                    |
-| `allow-prerelease-opam`   | No       | Allow the use of a pre-release version of opam. Has no effect when no pre-release version is available.                                                                                                                  | bool   | `false`                                                     |
+| Name | Required | Description | Type | Default |
+| --- | --- | --- | --- | --- |
+| `ocaml-compiler` | Yes | The OCaml compiler packages to initialise. Consult the [supported version syntax](#supported-version-syntax) section. | string |  |
+| `opam-repositories` | No | A YAML mapping of opam repository name/URL pairs to use. Repositories listed first take priority over later ones. | string | `default: https://opam.ocaml.org` |
+| `opam-pin` | No | Automatically pin local opam packages (matched by `opam-local-packages`) in the opam switch. Set to `false` to skip pinning. | bool | `true` |
+| `opam-local-packages` | No | A glob pattern matching the local `.opam` files to be pinned when `opam-pin` is enabled. Consult the [`@actions/glob` documentation](https://github.com/actions/toolkit/tree/main/packages/glob) for supported patterns. | string | `*.opam` |
+| `opam-disable-sandboxing` | No | Disable the opam sandboxing feature. opam uses Bubblewrap on Linux and sandbox-exec on macOS. Useful for self-hosted runners where the sandbox tool is not available. On Windows, sandboxing is always disabled. | bool | `false` |
+| `cache` | No | Cache the opam root and local switch using GitHub Actions cache. Set to `false` to disable all GitHub Actions cache operations. This does not affect the hosted tool cache. | bool | `true` |
+| `windows-compiler` | No | The C compiler toolchain used for building on Windows. Use `mingw` (default) for mingw-w64 (GCC), or `msvc` for the Microsoft Visual C compiler. MSVC requires Visual Studio (pre-installed on GitHub-hosted runners). | string | `mingw` |
+| `windows-environment` | No | The Unix environment used for building on Windows. Use `cygwin` (default) for opam's internal Cygwin, or `msys2` to use the pre-installed MSYS2 on GitHub-hosted runners. | string | `cygwin` |
+| `allow-prerelease-opam` | No | Allow the use of a pre-release version of opam. Has no effect when no pre-release version is available. | bool | `false` |
 
 ### Supported version syntax
 
@@ -187,7 +187,7 @@ This action automatically caches the opam root and the local switch (`_opam`) us
 Set `cache: false` to disable all GitHub Actions cache operations performed by this action. The hosted tool cache used for the opam executable remains enabled. This can be useful when restoring `_opam` before this action with a custom cache key. If a local switch already exists, the action reuses it instead of creating a new one.
 
 > [!WARNING]
-> Caching a switch after installing project dependencies can consume substantial cache space and may reuse stale or broken packages. If you manage this cache yourself, use an exact compiler version, include the platform, compiler and lock file in the cache key, then run `opam install . --deps-only --locked` after setup. Custom opam caches are used at your own risk; see [#1098](https://github.com/ocaml/setup-ocaml/issues/1098) for the trade-offs and examples.
+> Caching a switch after installing project dependencies can consume substantial cache space and may reuse stale or broken packages. If you manage this cache yourself, use an exact compiler version, include the platform, compiler and lock file in the cache key, then run `opam install . --deps-only --locked` after setup. Custom opam caches are used at your own risk;
 
 The cache key is computed from the following components:
 
